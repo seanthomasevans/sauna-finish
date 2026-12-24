@@ -386,7 +386,7 @@ var JOBS=[
 
 {id:'frame',t:'Joists and rims',when:'out',s:'Seven joists across the beams and a rim across each end. The back rim sits on the three skids.',
  pics:[{svg:'frame',cap:'From above. Orange dots: where the back rim sits on the three skids. GAP: back rim to floor edge, with the front trim in it.'},{svg:'side',cap:'From the side. The back rim sits on the skids. No screws into them.'}],
- info:function(o){return '<p>Back rim to the face of the front trim: <b>1/2 in</b></p><p>Back rim to the floor edge: <b>'+fmt(o.g)+'</b></p><p>Joist length: <b>'+fmt(o.joist)+'</b></p><p>Front rim, front face: <b>'+fmt(o.joist+3.5)+'</b> from the face of the front trim</p>'},
+ info:function(o){return '<p>Back rim to the face of the front trim: <b>1/2 in</b></p>'+(o.gap==null?'':'<p>Back rim to the floor edge: <b>'+fmt(o.gap)+'</b></p>')+(o.six?'<p>Joist length: <b>'+fmt(o.joist)+'</b></p><p>Front rim, front face: <b>'+fmt(o.joist+3.5)+'</b> from the face of the front trim</p>':'<p>Job '+N('meas')+' has empty boxes. Fill in the six deck boards.</p>')},
  parts:[{n:'2x6',d:'Joist',q:'x7'},{n:'2x6',d:'Rim, 8 ft',q:'x2'}],
  screws:[{id:'D3',q:'98',note:'42 through the rims, 56 down into the beams'}],
  tools:['Drill with a screw bit','Level','Tape measure'],
@@ -395,10 +395,10 @@ var JOBS=[
   'Space the joists: the middle one on the door line, two each side at '+M('16 in')+' and '+M('32 in')+' from it, the two end joists flush with the beam ends.',
   'Hold a rim across the back ends of the joists and a rim across the front ends. Rim ends flush with the end joists.',
   'Screw the rims on: 3 screws through the rim into each joist end.',
-  'Slide the joists and rims as one until the middle joist is on the door line and the back rim is '+M('1/2 in')+' from the face of the front trim.<small>That is '+fmt(o.g)+' from the floor edge.</small>',
+  'Slide the joists and rims as one until the middle joist is on the door line and the back rim is '+M('1/2 in')+' from the face of the front trim.'+(o.gap==null?'':'<small>That is '+fmt(o.gap)+' from the floor edge.</small>'),
   'Check: the back rim sits on all three skids.<small>Gap under the rim: take stone out under slabs 1 and 2. Joists not touching the back beam: add stone under slabs 1 and 2. The landing tips if the rim does not sit.</small>',
   'Check: measure corner to corner both ways. The two numbers match.<small>Different: push one corner sideways until they match.</small>',
-  'Check: the front face of the front rim is '+M(fmt(o.joist+3.5))+' out from the face of the front trim, within 1/4 in.<small>That is '+fmt(o.g+o.joist+3)+' from the floor edge.</small>',
+  o.six?'Check: the front face of the front rim is '+M(fmt(o.joist+3.5))+' out from the face of the front trim, within 1/4 in.'+(o.gap==null?'':'<small>That is '+fmt(o.gap+o.joist+3)+' from the floor edge.</small>'):'Fill in the six deck boards in job '+N('meas')+'. It gives the distance to check here.',
   'Screw each joist down into each beam: 4 screws at an angle, two from each side.']},
  done:'Joists and rims square and level. The back rim sits on three skids, screwed to none.'},
 
@@ -611,8 +611,8 @@ function planSVG(mode,o){var k=2.9,cx=180,y0=36,W='#E9C98F',ink='#15140F',or='#E
   [-24,0,24].forEach(function(c){s+='<circle cx="'+X(c)+'" cy="'+Y(g+.75)+'" r="5" fill="'+or+'" stroke="'+ink+'" stroke-width="1.5"/>'});
   var yb=Y(g+J+3)+16;s+='<line x1="'+X(-48)+'" y1="'+yb+'" x2="'+X(48)+'" y2="'+yb+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+X(-48)+'" y1="'+(yb-6)+'" x2="'+X(-48)+'" y2="'+(yb+6)+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+X(48)+'" y1="'+(yb-6)+'" x2="'+X(48)+'" y2="'+(yb+6)+'" stroke="'+or+'" stroke-width="2.5"/>'+T(cx,yb+19,'96 in',17);
   var ym=Y(g+J*.72);s+='<line x1="'+X(0)+'" y1="'+ym+'" x2="'+X(16)+'" y2="'+ym+'" stroke="'+or+'" stroke-width="2.5"/>'+T(X(8),ym-6,'16 in',15);
-  var xr=X(48)+14;s+='<line x1="'+xr+'" y1="'+Y(g)+'" x2="'+xr+'" y2="'+Y(g+J+3)+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+(xr-6)+'" y1="'+Y(g)+'" x2="'+(xr+6)+'" y2="'+Y(g)+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+(xr-6)+'" y1="'+Y(g+J+3)+'" x2="'+(xr+6)+'" y2="'+Y(g+J+3)+'" stroke="'+or+'" stroke-width="2.5"/><text transform="translate('+(xr+15)+' '+Y(g+J/2+1.5)+') rotate(90)" text-anchor="middle" '+DF+' font-size="16">'+fmt(J+3)+'</text>';
-  s+=T(X(-39.6),Y(g+J*.45),'GAP',14)+T(X(-39.6),Y(g+J*.45)+16,fi(g),15)+'<line x1="'+X(-39.6)+'" y1="'+(Y(g+J*.45)-14)+'" x2="'+X(-39.6)+'" y2="'+(Y(g)-1)+'" stroke="'+ink+'" stroke-width="1.3"/>';
+  var xr=X(48)+14;s+='<line x1="'+xr+'" y1="'+Y(g)+'" x2="'+xr+'" y2="'+Y(g+J+3)+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+(xr-6)+'" y1="'+Y(g)+'" x2="'+(xr+6)+'" y2="'+Y(g)+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+(xr-6)+'" y1="'+Y(g+J+3)+'" x2="'+(xr+6)+'" y2="'+Y(g+J+3)+'" stroke="'+or+'" stroke-width="2.5"/><text transform="translate('+(xr+15)+' '+Y(g+J/2+1.5)+') rotate(90)" text-anchor="middle" '+DF+' font-size="16">'+(o&&o.six?fmt(J+3):'')+'</text>';
+  s+=T(X(-39.6),Y(g+J*.45),'GAP',14)+T(X(-39.6),Y(g+J*.45)+16,o&&o.gap!=null?fi(g):'',15)+'<line x1="'+X(-39.6)+'" y1="'+(Y(g+J*.45)-14)+'" x2="'+X(-39.6)+'" y2="'+(Y(g)-1)+'" stroke="'+ink+'" stroke-width="1.3"/>';
   return s+'</svg>'}
  if(mode=='spots'){s+=R(-48,g,96,J+3,'none',ink,' stroke-dasharray="6 4"')+R(-23.9,g+J+3+1.5,47.75,11.125,'none',ink,' stroke-dasharray="6 4"')+T(X(-13),Y(g+J+3+9),'STEP',14,' text-anchor="middle" letter-spacing="2" fill="#4A463C"')}
  P.forEach(function(p){s+=R(p[0]-7.875,p[1]-7.875,15.75,15.75,'#C9C6BC')});
@@ -748,7 +748,7 @@ function parts(){var h='<div class="sec">Wood, slabs and stone</div><div class="
 
 function calc(){var g=parseFloat(S.girth),c=S.cov,ok=g>0,n=ok?Math.ceil(g/c):null,tape=ok?(n-1)*8:null;return {g:g,ok:ok,n:n,tape:tape,rolls:ok?Math.ceil(tape/25):null,spare:ok?Math.round((n*c-g)*10)/10:null}}
 function rolls(r){return r.rolls+' roll'+(r.rolls>1?'s':'')}
-function buy(){var r=calc(),h='<div class="sec">Steel for the roof</div><div class="card calc"><h3>1. Measure the roof</h3><label for="g">Tape over the top of the roof, from rail to rail. Type in the inches.</label><input id="g" type="number" inputmode="decimal" placeholder="inches" value="'+(S.girth||'')+'">'+
+function buy(){var r=calc(),h='<div class="sec">Steel for the roof</div><div class="card calc"><h3>1. Measure the roof</h3><label for="g">Tape over the top of the roof, from rail to rail. The rails are the two timbers along the low edges of the roof. Type in the inches.</label><input id="g" type="number" inputmode="decimal" placeholder="inches" value="'+(S.girth||'')+'">'+
  '<h3 style="margin-top:16px">2. Coverage width of the sheet</h3><label>Ask the store. Tap the one they have.</label><div class="seg">'+[36,35,32].map(function(v){return '<button data-cov="'+v+'" class="'+(S.cov==v?'on':'')+'">'+v+' in</button>'}).join('')+'</div><div class="res" id="res">'+resHTML(r)+'</div></div>';
  h+='<div class="sec">Shopping list</div><div class="card">';
  BUY.forEach(function(b){var t=b[1],s=b[2];if(s=='SHEETS'){t=(r.ok?r.n+' ribbed':'Ribbed')+' steel roofing sheets, 8 ft long';s=(r.ok?'':'How many: fill in the roof measurement above. ')+'Coverage '+S.cov+' in. 29 gauge. Any colour. Longer sheets need cutting.'}if(s=='TAPE'){t='Butyl lap tape'+(r.ok?': '+rolls(r):'');s=r.ok?'Needs '+r.tape+' ft. A roll is about 25 ft.':'How many rolls: fill in the roof measurement above.'}
