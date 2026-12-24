@@ -170,6 +170,8 @@ td.r,th.r{text-align:right;white-space:nowrap}
 .res2 .k{display:block;font:700 16px/1 var(--disp);letter-spacing:.14em;color:var(--mark);margin-bottom:2px}
 .res2 p{margin:9px 0 0;line-height:1.3}
 .res2 p b{color:var(--mark);font-weight:700}
+.res2 p.bad{background:var(--orange);color:var(--ink);padding:9px 11px;font-weight:700}
+.res2 p.bad b{color:var(--ink)}
 .cuts{padding:12px 12px 4px}
 .cut{padding:8px 0 6px;border-top:1.5px solid rgba(21,20,15,.16)}
 .cut:first-child{border-top:0;padding-top:0}
@@ -234,22 +236,23 @@ var JOBS=[
  stop:['Stay off the roof when there is frost or snow on it. Work from the ladder and move it often.','Cold felt cracks. Do not fold it or bend it sharply.','A steel band runs under the felt near the front and near the back. Nail beside it, never into it.'],
  done:'Pull any edge by hand: nothing lifts.'},
 
-{id:'meas',t:'Measure the real thing',when:'out',s:'Eight numbers from the sauna as it stands. The outside jobs are worked out from them.',
- pics:[{svg:'spots',cap:'From above. Measure down at spots 1 to 5.'}],form:true,
+{id:'meas',t:'Measure the real thing',when:'out',s:'Ten numbers from the sauna as it stands. The outside jobs are worked out from them.',
+ pics:[{svg:'check',cap:'First, two checks. A: how far a skid sticks out past the floor. B: ledge top down to the top of a concrete block.'},{svg:'spots',cap:'From above. Then measure down at spots 1 to 5. Dashed: the landing and the step.'}],form:true,
  tools:['The straightest 2x6, 8 ft long','Level','Tape measure','Pencil'],
- stop:['Ledge: the sauna floor that sticks out in front of the door.','Front grid already on the ledge? Lift it off first.'],
- steps:['Pencil the middle of the door onto the ledge. That mark is the door line.',
+ stop:['Skids sticking out more than '+M('10-3/4 in')+': stop and ask before any slab goes down.','Ledge: the sauna floor that sticks out in front of the door.','Front grid already on the ledge? Lift it off first.'],
+ steps:['Tape A and B on the sauna itself. Type them in below.',
+  'Pencil the middle of the door onto the ledge. That mark is the door line.',
   'Lay the 2x6 flat on the ledge, sticking out over the ground. Level on top. Swing it over each spot.',
-  'At spots 1 to 5: tape from the underside of the board down to the ground. Type each number in below.',
+  'At spots 1 to 5: tape from the underside of the board down to the ground. Type each number in below.<small>Where stone is already spread, tape to the top of the stone.</small>',
   'Type in the last three: trim, deck boards, distance to the deck stairs.'],
- done:'All eight boxes filled. The answers show under them.'},
+ done:'All ten boxes filled. No STOP line in the answers.'},
 
 {id:'cut',t:'Cut the boards',when:'out',s:'Every board on site has a job. Cut in the garage, where it is warm.',
  pics:[{svg:'cut',cap:'Every board and its cuts'}],
  tools:['Circular saw','Square','Tape measure, pencil','Preservative and brush'],
  steps:function(o){var a=['Read the end tag on every board. Boards tagged ground contact go lowest: beams and step.',
    'Seven joists at '+M(fmt(o.joist))+' from the three 10 ft 2x6: three, three and one.'+(o.joistMeasured?'':'<small>Planned length. Job '+N('meas')+' checks it against the real deck boards.</small>'),
-   'Two blocks at '+M('15-1/2 in')+' from the two short 2x6 offcuts.',
+   'Two blocks at '+M('15 in')+' from the two short 2x6 offcuts.',
    'Leave uncut: the four 2x6 x 8 ft and the six deck boards.'];
   if(o.step==1){a.push('Step: two 2x4 sides at '+M('47-3/4 in')+'. Five 2x4 cross pieces at '+M('8-1/8 in')+'.','Step treads: the ground contact 5/4 board into two at '+M('47-3/4 in')+'.');a.push('Two step cleats at '+M(fmt(o.cleat))+' from the rest of the second 2x4.');if(o.sleep)a.push('Two sleepers at '+M('44-5/8 in')+' from the long 2x6 offcut.')}
   else if(o.step==0)a.push('No step needed. Leave the 2x4s and the ground contact board uncut.');
@@ -258,54 +261,59 @@ var JOBS=[
   a.push('Brush preservative on every cut end.<small>The label asks for 10 C. Do it in the garage.</small>');return a},
  done:'Seven joists and two blocks cut. Every cut end brushed.'},
 
-{id:'pads',t:'Landing pads',when:'out',s:'Four slabs carry the landing. All four tops at one height.',
- pics:[{src:'out-pads',cap:'From above. Red line: front edge of the sauna floor.'},{src:'out-side',cap:'From the side. The landing stands on its own slabs.'}],
- info:function(o){var n=['1 Back left','2 Back right','3 Front left','4 Front right'];return o.spots.map(function(v,i){return '<p>'+n[i]+': '+padLine(v)+'</p>'}).join('')},
+{id:'pads',t:'Landing pads',when:'out',s:'Four slabs carry the landing. Tops level with the sauna blocks.',
+ pics:[{svg:'pads',cap:'From above. Orange line: front edge of the sauna floor. Brown: skids on their blocks. Blue: the two 2x6 blocks.'},{svg:'side',cap:'From the side. Slab tops level with the sauna blocks.'}],
+ info:function(o){var n=['1 Back left','2 Back right','3 Front left','4 Front right'];return skidLine(o)+o.spots.map(function(v,i){return '<p>'+n[i]+': '+padLine(v)+'</p>'}).join('')},
  parts:[{n:'SLAB',d:'Patio slab, '+M('15-3/4 in')+' square',q:'x4'},{n:'STONE',d:'3/4 in stone and landscape fabric',q:''}],
- tools:['Shovel and tamper','The straight 2x6 and the level','Tape measure'],
- steps:['Mark four spots: '+M('34 in')+' left and right of the door line, '+M('9 in')+' and '+M('26 in')+' out from the front edge of the sauna floor.',
-  'Scrape each spot to firm ground or rock.',
-  'Fabric down. Stone on top. Tamp it.',
+ tools:['Shovel, rake and tamper','The straight 2x6 and the level','Tape measure'],
+ steps:['Stand the straight 2x6 on edge on the three skids, tight against the front edge of the sauna floor. Centre it on the door line.<small>Its back face is the floor edge. Measure out from there.</small>',
+  'Mark the middle of each slab: '+M('42-1/2 in')+' left and right of the door line, '+M('12 in')+' and '+M('28-1/2 in')+' out from the floor edge.',
+  'Stone already spread there: rake it flat, tamp it.<small>Bare ground: scrape to firm ground, fabric, stone, tamp.</small>',
   'Slab on. Level it both ways.',
-  'Check the height: 2x6 on the ledge, level, out over the slab. Underside of the board down to the slab top reads '+M('10-5/8 in')+'.<small>Add or scrape stone until all four read the same.</small>'],
- stop:['A sauna pad or a skid end in the way? Slide the slab away from the door line until it clears. Do the same on the other side.','More than '+M('4 in')+' to make up: a solid block or a spare slab under it first, not a pile of stone.','Ground frozen: set the slabs on the stone now. They get re-levelled in spring.'],
- done:'Four slabs. None rocks. All four read 10-5/8 in.'},
+  'Back slabs: level across from the sauna block beside it. Same height.',
+  'Front slabs: straight 2x6 and level from the back slab. Same height.'],
+ stop:function(){return ['Job '+N('meas')+' first. Skids sticking out more than '+M('10-3/4 in')+': stop and ask before the back slabs go down.','Sauna block in the way of a back slab? Slide that slab away from the door line until it clears. Slide the front slab on that side the same.','More than '+M('4 in')+' to make up: a solid block or a spare slab under it first, not a pile of stone.','Ground frozen: set the slabs on the stone now. They get re-levelled in spring.']},
+ done:'Four slabs level with the sauna blocks. None rocks.'},
 
 {id:'beams',t:'Beams',when:'out',s:'Two 2x6 on edge across the slabs, tied together by two blocks.',
- pics:[{src:'out-pads',cap:'The two long lines are the beams'}],
- parts:[{n:'2x6',d:'Beam, 8 ft, uncut',q:'x2'},{n:'2x6',d:'Block '+M('15-1/2 in'),q:'x2'}],
+ pics:[{svg:'pads',cap:'From above. The two long bars are the beams. Blue: the blocks, one over each pair of slabs.'},{svg:'side',cap:'From the side. The back beam stands just clear of the skid ends.'}],
+ parts:[{n:'2x6',d:'Beam, 8 ft, uncut',q:'x2'},{n:'2x6',d:'Block '+M('15 in'),q:'x2'}],
  screws:[{id:'D3',q:'8'}],
  tools:['Drill with a screw bit','Level','Tape measure'],
- steps:['Stand one 2x6 on edge across the back two slabs and one across the front two.<small>Each centred on the door line: '+M('48 in')+' each side.</small>',
-  'Fit a block between the beams over each pair of slabs. 2 screws through each beam into each end of the block.',
-  'Check: beams parallel to the sauna front. Level along and across.',
+ steps:['Back beam: a 2x6 on edge across the back two slabs. Its sauna-side face '+M('11-1/4 in')+' out from the floor edge.<small>That puts its middle at 12 in, about 1 in clear of the skid ends.</small>',
+  'Front beam: a 2x6 on edge across the front two slabs.',
+  'A '+M('15 in')+' block between the beams over each pair of slabs. 2 screws through each beam into each end of the block.<small>The blocks set the front beam: its middle lands 28-1/2 in out.</small>',
+  'Both beams centred on the door line: '+M('48 in')+' each side.',
+  'Check: beam tops level with the skid tops. Level along and across.',
   'Check: measure corner to corner both ways. The two numbers match.'],
- done:'Beams level and square. They do not rock on the slabs.'},
+ stop:['The back beam crosses the front of the three sauna blocks and can rest on them. It must not rock.','Blocks are '+M('15 in')+' now. Cut at 15-1/2 in? Trim 1/2 in off each.'],
+ done:'Beams level with the skid tops, square, not rocking.'},
 
-{id:'frame',t:'Joists and rims',when:'out',s:'Seven joists across the beams, a rim across each end.',
- pics:[{src:'out-frame',cap:'Landing frame from above'}],
- info:function(o){return '<p>Gap to the sauna: '+(o.gap==null?'trim thickness plus 1/2 in. Not measured yet.':'<b>'+fmt(o.gap)+'</b>')+'</p><p>Joist length: <b>'+fmt(o.joist)+'</b></p>'},
+{id:'frame',t:'Joists and rims',when:'out',s:'Seven joists across the beams, a rim across each end. The back rim sits on the skids.',
+ pics:[{svg:'frame',cap:'Landing frame from above. Orange dots: the back rim sits on the three skids.'},{svg:'side',cap:'From the side. Back rim on the skid tops, no screws into them.'}],
+ info:function(o){var g=o.gap==null?1.5:o.gap;return '<p>Back rim to the floor edge: <b>'+fmt(g)+'</b>'+(o.gap==null?' (trim not measured yet)':'')+'</p><p>Joist length: <b>'+fmt(o.joist)+'</b></p><p>Front of the front rim: about <b>'+fmt(g+o.joist+3)+'</b> out</p>'},
  parts:[{n:'2x6',d:'Joist',q:'x7'},{n:'2x6',d:'Rim, 8 ft, uncut',q:'x2'}],
  screws:[{id:'D3',q:'98',note:'42 through the rims, 56 down into the beams'}],
  tools:['Drill with a screw bit','Level','Tape measure'],
- steps:['Lay the seven joists across the beams, '+M('16 in')+' apart. The middle one on the door line.',
+ steps:function(o){var g=o.gap==null?1.5:o.gap;return ['Lay the seven joists across the beams, '+M('16 in')+' apart. The middle one on the door line.<small>Their back ends reach over the skids.</small>',
   'Rims across the joist ends, front and back. End joists flush with the rim ends. 3 screws through the rim into each joist end.',
-  'Slide the frame until it is centred on the door and the gap to the sauna is right.<small>The trim goes on the sauna later and has to fit in that gap.</small>',
+  'Slide the frame until it is centred on the door and the back rim is '+M(fmt(g))+' from the floor edge.<small>The trim goes on the sauna later and has to fit in that gap.</small>',
+  'Check: the back rim sits on all three skid tops.<small>Gap under the rim: add stone under the back slabs. Rim holding the joists up off the back beam: take stone out.</small>',
   'Screw each joist down into each beam: 4 screws at an angle, two from each side.',
-  'Check: corner to corner matches both ways. Frame top is '+M('11 in')+' above the slabs.'],
- stop:['The landing does not touch the sauna and is not screwed to it.'],
- done:'Frame square, level, clear of the sauna.'},
+  'Check: corner to corner matches both ways. Front of the front rim is about '+M(fmt(g+o.joist+3))+' out from the floor edge.']},
+ stop:['No screws into the skids or the sauna. The back rim only rests on the skid tops. That stops the landing tipping toward the sauna.'],
+ done:'Frame square and level. Back rim resting on three skids, screwed to none.'},
 
 {id:'deck',t:'Deck boards',when:'out',s:'Joist tape, then six boards.',
- pics:[{src:'out-side',cap:'Landing top: 3/8 in below the top of the front grid'}],
+ pics:[{svg:'side',cap:'From the side.'}],
  parts:[{n:'5/4',d:'Deck board, 8 ft, uncut',q:'x6'},{n:'TAPE',d:'Joist tape',q:''}],
  screws:[{id:'D25',q:'84'}],
  tools:['Drill with a screw bit','Stapler','One nail, as the spacer'],
- steps:['Joist tape along the top of every joist and rim.<small>Warm the roll indoors first. Staple it if it will not stick.</small>',
+ steps:function(o){return ['Joist tape along the top of every joist and rim.<small>Warm the roll indoors first. Staple it if it will not stick.</small>',
   'First board against the sauna side, flush with the back rim.',
   'The rest: the nail between boards as a spacer.',
   '2 screws at every joist.',
-  'Check: landing top is '+M('1-3/8 in')+' above the ledge. Open the door all the way: it swings clear.'],
+  'Check: landing top is '+M(topTxt(o))+'. Open the door all the way: it swings clear.']},
  done:'Six boards down. Door swings clear.'},
 
 {id:'step',t:'Step',when:'out',s:'One box step in front of the landing, centred on the door.',
@@ -333,9 +341,9 @@ var JOBS=[
  tools:['String and two stakes','Shovel and tamper','Level'],
  steps:['String a line from the middle of the step to the deck stairs.',
   'Lay the slabs out dry along the string. Count them against the real distance.',
-  'Scrape the strip to firm ground. Fabric, then '+M('2 in')+' of stone. Tamp.',
+  'Scrape the strip to firm ground. Fabric, then '+M('2 in')+' of stone. Tamp.<small>Where stone is already spread: rake it flat and tamp.</small>',
   'Slabs on. Level side to side. Along the path they follow the ground.'],
- stop:['Ground frozen: set them on the stone now so the route works. Re-level in spring.'],
+ stop:['Rock ridge about 6 ft out from the sauna floor, near the second or third slab. No digging and no fabric there: sweep the rock, a skim of stone, set the slab so it does not rock.','A slab that still rocks on the ridge: slide it along the string until it sits, and even out the gaps.','Ground frozen: set them on the stone now so the route works. Re-level in spring.'],
  done:'Step on a corner of each slab: none rocks.'},
 
 {id:'vents',t:'Vents',when:'in',s:'The back wall has two round holes: one high, one low.',
@@ -439,6 +447,7 @@ var BUY=[['steel','Ribbed steel roofing sheets, 8 ft long','SHEETS'],['screws','
 var KEY='sauna-finish-1',S={steps:{},done:{},buy:{},girth:'',cov:36,lock:true,m:{},slabs:12};
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv)for(var k in sv)S[k]=sv[k]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!S.v3){['meas','pads','beams','frame'].forEach(function(id){delete S.steps[id];delete S.done[id]});S.v3=1;save()}
 function buzz(){if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="square"><path d="M4 13l5 5L20 6"/></svg>';
 
@@ -476,15 +485,18 @@ function feltSVG(){var s='<svg viewBox="0 0 360 344" role="img" aria-label="Felt
 
 /* ---------- measurements and what follows from them ---------- */
 var MF=[['0',0],['1/8',.125],['1/4',.25],['3/8',.375],['1/2',.5],['5/8',.625],['3/4',.75],['7/8',.875]];
-var MEAS=[['lb','1','Spot 1: back left','9 in out, 34 in left of the door line'],['rb','2','Spot 2: back right','9 in out, 34 in right'],['lf','3','Spot 3: front left','26 in out, 34 in left'],['rf','4','Spot 4: front right','26 in out, 34 in right'],['st','5','Spot 5: where the step lands','42 in out, on the door line']];
+var MEAS0=[['skid','A','How far a skid sticks out','Along the top of the middle skid: front edge of the sauna floor to the end of the skid.'],['H','B','Ledge top down to a block','Beside a skid. Top of the ledge straight down to the top of the concrete block.']];
+var MEAS=[['p1','1','Spot 1: back left','12 in out, 42-1/2 in left of the door line'],['p2','2','Spot 2: back right','12 in out, 42-1/2 in right'],['p3','3','Spot 3: front left','28-1/2 in out, 42-1/2 in left'],['p4','4','Spot 4: front right','28-1/2 in out, 42-1/2 in right'],['st','5','Spot 5: where the step lands','42 in out, on the door line']];
 var MEAS2=[['trim','','Thickness of one trim piece','Any part 30 piece. Measure the thin way.'],['six','','Six deck boards, side by side','A nail between each. Measure across all six.'],['tot','','Sauna floor edge to the deck stairs','Along the ground, in inches. 15 ft is 180.']];
 function N(id){for(var i=0;i<JOBS.length;i++)if(JOBS[i].id==id)return i+1;return ''}
 function mv(k){var m=S.m&&S.m[k];if(!m||m.i===''||m.i==null||isNaN(parseFloat(m.i)))return null;return parseFloat(m.i)+(+m.f||0)}
 function fmt(x){if(x==null||isNaN(x))return '?';x=Math.abs(x);var e=Math.round(x*8),w=Math.floor(e/8),r=e%8,fr='';if(r){var d=8;while(r%2==0){r/=2;d/=2}fr=r+'/'+d}return (w&&fr?w+'-'+fr:w?''+w:fr?fr:'0')+' in'}
 function fi(x){return fmt(x).replace(' in','')}
 function OUT(){var o={};
- o.spots=['lb','rb','lf','rf'].map(function(k){var v=mv(k);return v==null?null:v-12.625});
- var st=mv('st');o.drop=st==null?null:st+1.375;o.step=o.drop==null?null:o.drop<=7?0:o.drop<=14?1:2;
+ o.H0=mv('H');o.H=o.H0==null?10.625:o.H0;o.top=12-o.H;o.hBad=o.H0!=null&&o.H0<10.25;
+ o.skid=mv('skid');o.skidBad=o.skid!=null&&(o.skid>10.75||o.skid<4);
+ o.spots=['p1','p2','p3','p4'].map(function(k){var v=mv(k);return v==null?null:v-o.H-2});
+ var st=mv('st');o.drop=st==null?null:st-o.H+12;o.step=o.drop==null?null:o.drop<=7?0:o.drop<=14?1:2;
  o.rise=o.step==1?o.drop/2:null;o.base=o.step==1?o.drop/2-4.5:null;o.sleep=o.base!=null&&o.base>=1.5;o.cleat=o.step==1?o.rise+3:null;
  var t=mv('trim');o.gap=t==null?null:t+.5;
  var w=mv('six');o.joistMeasured=w!=null&&w>20;o.joist=o.joistMeasured?w-3:30.625;
@@ -493,6 +505,14 @@ function OUT(){var o={};
  if(o.run!=null){o.k=Math.min(o.n,Math.max(1,Math.floor((o.run+.5)/15.75)));o.pgap=o.k>1?Math.max(0,(o.run-o.k*15.75)/(o.k-1)):0;if(o.pgap<.125)o.pgap=0;o.spare=o.n-o.k}
  return o}
 function padLine(v){if(v==null)return 'not measured yet';if(v<=-.5)return 'ground is high. Dig down <b>'+fmt(-v)+'</b>, then a skim of stone';if(v<.5)return 'slab sits almost on the ground. A skim of stone';if(v<=4)return '<b>'+fmt(v)+'</b> of stone under the slab';if(v<=8)return '<b>'+fmt(v)+'</b> to make up. A solid block or a spare slab first, then stone';return '<b>'+fmt(v)+'</b> to make up. Stop and ask'}
+function skidLine(o){if(o.skid==null)return '<p>A, skid past the floor: not measured yet. The plan allows up to 10-3/4 in.</p>';
+ if(o.skid>10.75)return '<p class="bad">STOP. Skids stick out '+fmt(o.skid)+'. Over 10-3/4 in the back beam does not clear them. Ask before the back slabs go down.</p>';
+ if(o.skid<4)return '<p class="bad">STOP. Skids stick out only '+fmt(o.skid)+'. The back rim needs them to sit on. Ask.</p>';
+ return '<p>Skids stick out <b>'+fmt(o.skid)+'</b>. The back beam clears their ends by <b>'+fmt(11.25-o.skid)+'</b>.</p>'}
+function topTxt(o){return o.top>=.0625?fmt(o.top)+' above the ledge':o.top<=-.0625?fmt(-o.top)+' below the ledge':'level with the ledge'}
+function hLine(o){if(o.H0==null)return '<p>B, ledge to block: not measured yet. The plan says 10-5/8 in.</p>';
+ if(o.hBad)return '<p class="bad">STOP. The ledge is only '+fmt(o.H0)+' above the blocks. The landing would stand higher than the door grid. Ask.</p>';
+ return '<p>Landing top: <b>'+topTxt(o)+'</b>.</p>'}
 function stepLine(o){if(o.step==null)return 'Drop not measured yet. Do job '+N('meas')+' first.';var d='Drop from the landing top to the ground: <b>'+fmt(o.drop)+'</b>. ';
  if(o.step==0)return d+'No step needed. Skip this job.';if(o.step==2)return d+'That needs two steps. Stop and ask.';
  return d+'One step. Step top <b>'+fmt(o.rise)+'</b> above the ground. Under the box: '+(o.sleep?'two flat 2x6 sleepers'+(o.base-1.5>=.125?' on <b>'+fmt(o.base-1.5)+'</b> of stone':' on a skim of stone'):o.base>=.125?'<b>'+fmt(o.base)+'</b> of stone':o.base<=-.125?'scrape the ground down <b>'+fmt(-o.base)+'</b>':'a skim of stone')+'.'}
@@ -502,24 +522,76 @@ function pathLine(o){if(o.run==null)return 'Distance not measured yet. '+o.n+' s
  return r+'Too far for '+o.k+' slabs. Lay them edge to edge from the step. They stop <b>'+fmt(o.run-o.k*15.75)+'</b> short. Ask about more slabs.'}
 function bags(o){var b=0;if(o.drop==null||o.spots.some(function(v){return v==null}))return null;o.spots.forEach(function(v){if(v>0)b+=Math.min(v,4)*.2393});if(o.step==1)b+=48*12*Math.max(1,(o.base||0)-(o.sleep?1.5:0))/1728/.6;b+=(o.k||o.n)*.48;return Math.ceil(b)}
 function mresHTML(o){var n=['1 Back left','2 Back right','3 Front left','4 Front right'];
- return '<b class="k">WHAT THE NUMBERS SAY</b>'+o.spots.map(function(v,i){return '<p>'+n[i]+': '+padLine(v)+'</p>'}).join('')+'<p>'+stepLine(o)+'</p><p>Gap, landing to sauna: '+(o.gap==null?'not measured yet':'<b>'+fmt(o.gap)+'</b>')+'</p><p>Joists: <b>'+fmt(o.joist)+'</b>'+(o.joistMeasured?'':' (planned, not measured yet)')+'</p><p>'+pathLine(o)+'</p>'+(bags(o)==null?'':'<p>Stone for pads, step and path: about <b>'+bags(o)+' bags</b></p>')}
+ return '<b class="k">WHAT THE NUMBERS SAY</b>'+skidLine(o)+hLine(o)+o.spots.map(function(v,i){return '<p>'+n[i]+': '+padLine(v)+'</p>'}).join('')+'<p>'+stepLine(o)+'</p><p>Gap, landing to sauna: '+(o.gap==null?'not measured yet':'<b>'+fmt(o.gap)+'</b>')+'</p><p>Joists: <b>'+fmt(o.joist)+'</b>'+(o.joistMeasured?'':' (planned, not measured yet)')+'</p><p>'+pathLine(o)+'</p>'+(bags(o)==null?'':'<p>Stone for pads, step and path: about <b>'+bags(o)+' bags</b></p>')}
 function fld(a){var k=a[0],m=(S.m&&S.m[k])||{i:'',f:0};
  return '<div class="fld">'+(a[1]?'<span class="no">'+a[1]+'</span>':'')+'<label for="m_'+k+'"><b>'+a[2]+'</b><small>'+a[3]+'</small></label><div class="io"><input id="m_'+k+'" data-m="'+k+'" type="number" inputmode="numeric" pattern="[0-9]*" placeholder="inches" value="'+(m.i===''||m.i==null?'':m.i)+'"><select data-mf="'+k+'" aria-label="fraction of an inch">'+MF.map(function(f){return '<option value="'+f[1]+'"'+(+m.f==f[1]?' selected':'')+'>+ '+f[0]+'</option>'}).join('')+'</select></div></div>'}
-function formHTML(){return '<div class="sec">Down from the ledge</div><div class="card"><p class="how">Board flat on the ledge, level. Tape from the underside of the board down to the ground. Left and right are as you stand outside, facing the door.</p>'+MEAS.map(fld).join('')+'</div><div class="sec">Three more</div><div class="card">'+MEAS2.map(fld).join('')+'<div class="fld"><label for="slabs"><b>Patio slabs on site</b><small>Count the stack. 12 were bought.</small></label><div class="io"><input id="slabs" type="number" inputmode="numeric" pattern="[0-9]*" value="'+(S.slabs||12)+'"></div></div></div><div class="res2" id="mres">'+mresHTML(OUT())+'</div>'}
+function formHTML(){return '<div class="sec">First: two checks on the sauna</div><div class="card"><p class="how">Tape these on the sauna itself, before anything else.</p>'+MEAS0.map(fld).join('')+'</div><div class="sec">Down from the ledge</div><div class="card"><p class="how">Board flat on the ledge, level. Tape from the underside of the board down to the ground, or to the top of the stone already spread. Left and right are as you stand outside, facing the door.</p>'+MEAS.map(fld).join('')+'</div><div class="sec">Three more</div><div class="card">'+MEAS2.map(fld).join('')+'<div class="fld"><label for="slabs"><b>Patio slabs on site</b><small>Count the stack. 12 were bought.</small></label><div class="io"><input id="slabs" type="number" inputmode="numeric" pattern="[0-9]*" value="'+(S.slabs||12)+'"></div></div></div><div class="res2" id="mres">'+mresHTML(OUT())+'</div>'}
 
 var DF='font-family="DIN Condensed,Avenir Next Condensed,Arial Narrow,sans-serif" font-weight="700"';
-function spotsSVG(){var k=2.6,cx=180,y0=50,s='<svg viewBox="0 0 360 236" role="img" aria-label="Where to measure"><rect width="360" height="236" fill="#fff"/>';
- s+='<rect x="34" y="8" width="292" height="42" fill="#15140F"/><text x="180" y="36" text-anchor="middle" '+DF+' font-size="20" fill="#fff" letter-spacing="2">SAUNA FRONT</text>';
- s+='<rect x="'+(cx-48*k)+'" y="'+(y0+4)+'" width="'+(96*k)+'" height="'+(33.6*k)+'" fill="#F3EFE6" stroke="#15140F" stroke-width="1.5" stroke-dasharray="6 4"/><rect x="'+(cx-24*k)+'" y="'+(y0+4+33.6*k)+'" width="'+(48*k)+'" height="'+(11*k)+'" fill="#F3EFE6" stroke="#15140F" stroke-width="1.5" stroke-dasharray="6 4"/>';
- s+='<text x="'+(cx-46)+'" y="'+(y0+52)+'" text-anchor="middle" '+DF+' font-size="16" letter-spacing="2" fill="#4A463C">LANDING</text><text x="'+(cx-40)+'" y="'+(y0+4+33.6*k+19)+'" text-anchor="middle" '+DF+' font-size="15" letter-spacing="2" fill="#4A463C">STEP</text>';
- s+='<line x1="'+cx+'" y1="'+y0+'" x2="'+cx+'" y2="214" stroke="#15140F" stroke-width="2" stroke-dasharray="9 6"/><text x="'+cx+'" y="230" text-anchor="middle" '+DF+' font-size="16" letter-spacing="2">DOOR LINE</text>';
- s+='<line x1="'+(cx-34*k)+'" y1="'+(y0+9*k)+'" x2="'+(cx+34*k)+'" y2="'+(y0+9*k)+'" stroke="#15140F" stroke-width="1"/><text x="'+(cx-17*k)+'" y="'+(y0+9*k-5)+'" text-anchor="middle" '+DF+' font-size="15">34 in</text><text x="'+(cx+17*k)+'" y="'+(y0+9*k-5)+'" text-anchor="middle" '+DF+' font-size="15">34 in</text>';
- [[1,-34,9,'9 in out'],[2,34,9,''],[3,-34,26,'26 in out'],[4,34,26,''],[5,0,42,'42 in out']].forEach(function(p){var x=cx+p[1]*k,y=y0+p[2]*k;s+='<circle cx="'+x+'" cy="'+y+'" r="15" fill="#E4570B" stroke="#15140F" stroke-width="2"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" '+DF+' font-size="20">'+p[0]+'</text>';if(p[3])s+='<text x="'+(p[1]==0?x+22:8)+'" y="'+(p[1]==0?y+6:y+28)+'" '+DF+' font-size="15">'+p[3]+'</text>'});
+function planSVG(mode,o){var k=2.9,cx=180,y0=36,W='#E9C98F',ink='#15140F',or='#E4570B',s='<svg viewBox="0 0 360 '+(mode=='spots'?236:214)+'" role="img" aria-label="Landing from above"><rect width="360" height="240" fill="#fff"/>';
+ function X(v){return cx+v*k}function Y(v){return y0+v*k}
+ function R(a,b,w,h,f,st,ex){return '<rect x="'+X(a)+'" y="'+Y(b)+'" width="'+(w*k)+'" height="'+(h*k)+'" fill="'+f+'" stroke="'+(st||ink)+'" stroke-width="1.3"'+(ex||'')+'/>'}
+ function T(x,y,t,sz,ex){return '<text x="'+x+'" y="'+y+'" '+DF+' font-size="'+(sz||15)+'" paint-order="stroke" stroke="#fff" stroke-width="4"'+(ex||' text-anchor="middle"')+'>'+t+'</text>'}
+ [-24,0,24].forEach(function(c){s+=R(c-9,0,18,12.5,'#DEDBD2','#8A867A')});
+ [-24,0,24].forEach(function(c){s+=R(c-2.75,0,5.5,10.25,'#B08A57')});
+ s+='<rect x="'+X(-40)+'" y="6" width="'+(80*k)+'" height="'+(y0-6)+'" fill="'+ink+'"/><text x="'+cx+'" y="'+(y0-9)+'" text-anchor="middle" '+DF+' font-size="18" fill="#fff" letter-spacing="2">SAUNA FRONT</text>';
+ s+='<line x1="6" y1="'+y0+'" x2="354" y2="'+y0+'" stroke="'+or+'" stroke-width="3"/>';
+ var g=(o&&o.gap!=null)?o.gap:1.5,J=(o&&o.joist)||30.625,P=[[-42.5,12],[42.5,12],[-42.5,28.5],[42.5,28.5]];
+ if(mode=='frame'){[12,28.5].forEach(function(d){s+=R(-48,d-.75,96,1.5,'#fff','#8A867A',' stroke-dasharray="5 4"')});
+  s+=R(-48,g,96,1.5,W)+R(-48,g+1.5+J,96,1.5,W);[-47.25,-32,-16,0,16,32,47.25].forEach(function(c){s+=R(c-.75,g+1.5,1.5,J,W)});
+  [-24,0,24].forEach(function(c){s+='<circle cx="'+X(c)+'" cy="'+Y(g+.75)+'" r="5" fill="'+or+'" stroke="'+ink+'" stroke-width="1.5"/>'});
+  var yb=Y(g+J+3)+16;s+='<line x1="'+X(-48)+'" y1="'+yb+'" x2="'+X(48)+'" y2="'+yb+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+X(-48)+'" y1="'+(yb-6)+'" x2="'+X(-48)+'" y2="'+(yb+6)+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+X(48)+'" y1="'+(yb-6)+'" x2="'+X(48)+'" y2="'+(yb+6)+'" stroke="'+or+'" stroke-width="2.5"/>'+T(cx,yb+19,'96 in',17);
+  var ym=Y(g+J*.72);s+='<line x1="'+X(0)+'" y1="'+ym+'" x2="'+X(16)+'" y2="'+ym+'" stroke="'+or+'" stroke-width="2.5"/>'+T(X(8),ym-6,'16 in',15);
+  var xr=X(48)+14;s+='<line x1="'+xr+'" y1="'+Y(g)+'" x2="'+xr+'" y2="'+Y(g+J+3)+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+(xr-6)+'" y1="'+Y(g)+'" x2="'+(xr+6)+'" y2="'+Y(g)+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+(xr-6)+'" y1="'+Y(g+J+3)+'" x2="'+(xr+6)+'" y2="'+Y(g+J+3)+'" stroke="'+or+'" stroke-width="2.5"/><text transform="translate('+(xr+15)+' '+Y(g+J/2+1.5)+') rotate(90)" text-anchor="middle" '+DF+' font-size="16">'+fmt(J+3)+'</text>';
+  s+=T(X(-39.6),Y(g+J*.45),'GAP',14)+T(X(-39.6),Y(g+J*.45)+16,fi(g),15)+'<line x1="'+X(-39.6)+'" y1="'+(Y(g+J*.45)-14)+'" x2="'+X(-39.6)+'" y2="'+(Y(g)-1)+'" stroke="'+ink+'" stroke-width="1.3"/>';
+  return s+'</svg>'}
+ if(mode=='spots'){s+=R(-48,g,96,J+3,'none',ink,' stroke-dasharray="6 4"')+R(-23.9,g+J+3+1.5,47.75,11.125,'none',ink,' stroke-dasharray="6 4"')+T(X(-13),Y(g+J+3+9),'STEP',14,' text-anchor="middle" letter-spacing="2" fill="#4A463C"')}
+ P.forEach(function(p){s+=R(p[0]-7.875,p[1]-7.875,15.75,15.75,'#C9C6BC')});
+ if(mode=='pads'){[12,28.5].forEach(function(d){s+=R(-48,d-.75,96,1.5,W)});[-42.5,42.5].forEach(function(c){s+=R(c-.75,12.75,1.5,15,'#BFD7EA')})}
+ s+='<line x1="'+cx+'" y1="'+Y(10.25)+'" x2="'+cx+'" y2="'+(mode=='spots'?Y(58):Y(46))+'" stroke="'+ink+'" stroke-width="2" stroke-dasharray="9 6"/>';
+ function vd(v,d,l){var x=X(v),b=Y(d);return '<line x1="'+x+'" y1="'+y0+'" x2="'+x+'" y2="'+b+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+(x-6)+'" y1="'+b+'" x2="'+(x+6)+'" y2="'+b+'" stroke="'+or+'" stroke-width="2.5"/>'+T(x+(v<0?-6:6),b-6,l,16,v<0?' text-anchor="end"':' text-anchor="start"')}
+ s+=vd(-6.5,12,'12 in')+vd(15.5,28.5,'28-1/2 in');
+ var yd=mode=='spots'?Y(20.25):Y(28.5+7.875)+15,yl=mode=='spots'?yd-7:yd+19,xl=mode=='spots'?29:21;s+='<line x1="'+X(-42.5)+'" y1="'+yd+'" x2="'+X(42.5)+'" y2="'+yd+'" stroke="'+or+'" stroke-width="2.5"/>';[-42.5,0,42.5].forEach(function(c){s+='<line x1="'+X(c)+'" y1="'+(yd-6)+'" x2="'+X(c)+'" y2="'+(yd+6)+'" stroke="'+or+'" stroke-width="2.5"/>'});
+ s+=T(X(-xl),yl,'42-1/2 in',16)+T(X(xl),yl,'42-1/2 in',16);
+ if(mode=='spots'){P.concat([[0,42]]).forEach(function(p,i){s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="14" fill="'+or+'" stroke="'+ink+'" stroke-width="2"/><text x="'+X(p[0])+'" y="'+(Y(p[1])+7)+'" text-anchor="middle" '+DF+' font-size="20">'+(i+1)+'</text>'});s+=T(X(0)+20,Y(42)+6,'42 in out',15,' text-anchor="start"')+T(cx,230,'DOOR LINE',15,' text-anchor="middle" letter-spacing="2"')}
+ else{P.forEach(function(p,i){s+=T(X(p[0]+(p[0]<0?-4.4:4.4)),Y(p[1]+5.6),''+(i+1),15)});s+=T(cx,Y(46)+14,'DOOR LINE',14,' text-anchor="middle" letter-spacing="2"')}
+ return s+'</svg>'}
+function sideSVG(o){var k=5.6,x0=262,Pt=170,ink='#15140F',or='#E4570B',W='#E9C98F',g=(o&&o.gap!=null)?o.gap:1.5,J=(o&&o.joist)||30.625,H=(o&&o.H)||10.625,s='<svg viewBox="0 46 360 194" role="img" aria-label="Landing from the side"><rect width="360" height="240" fill="#fff"/>';
+ function X(v){return x0-v*k}function Y(v){return Pt-v*k}
+ function R(a,b,top,bot,f,ex){return '<rect x="'+X(a)+'" y="'+Y(top)+'" width="'+((a-b)*k)+'" height="'+((top-bot)*k)+'" fill="'+f+'" stroke="'+ink+'" stroke-width="1.3"'+(ex||'')+'/>'}
+ function T(x,y,t,sz,ex){return '<text x="'+x+'" y="'+y+'" '+DF+' font-size="'+(sz||14)+'"'+(ex||' text-anchor="middle"')+'>'+t+'</text>'}
+ s+='<rect x="0" y="186" width="360" height="54" fill="#DDD3BC"/><line x1="0" y1="186" x2="360" y2="186" stroke="'+ink+'" stroke-width="2"/>';
+ s+='<rect x="'+X(38)+'" y="'+Y(-2)+'" width="'+(35*k)+'" height="7" fill="#EEECE6" stroke="#8A867A" stroke-width="1"/>';
+ s+=R(13,-17.5,0,-3.5,'#DEDBD2',' stroke-dasharray="4 3"');
+ s+=R(10.25,-17.5,5.5,0,'#B08A57');
+ s+=R(-1.5,-4.5,H-1.1,5.5,'#EFE2C2')+R(0,-17.5,H,H-1.1,'#F3E4C4')+R(-1,-13,H+1.75,H,'#fff')+'<rect x="'+X(-15)+'" y="16" width="'+(2.5*k)+'" height="'+(Y(H)-16)+'" fill="'+ink+'"/>';
+ [12,28.5].forEach(function(d){s+=R(d+7.875,d-7.875,0,-2,'#C9C6BC')});
+ [12,28.5].forEach(function(d){s+=R(d+.75,d-.75,5.5,0,W)});
+ s+=R(g+1.5+J,g+1.5,11,5.5,'#F6EAD0')+R(g+1.5,g,11,5.5,W)+R(g+3+J,g+1.5+J,11,5.5,W);
+ for(var i=0;i<6;i++){var a=g+3+J-i*(J+3)/6;s+=R(a,a-(J+3)/6+.12,12,11,W)}
+ s+='<line x1="'+x0+'" y1="'+Y(H)+'" x2="'+x0+'" y2="226" stroke="'+or+'" stroke-width="2" stroke-dasharray="5 4"/>';
+ function hd(y,d,l){return '<line x1="'+X(d)+'" y1="'+y+'" x2="'+x0+'" y2="'+y+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+X(d)+'" y1="'+(y-6)+'" x2="'+X(d)+'" y2="'+(y+6)+'" stroke="'+or+'" stroke-width="2.5"/><rect x="'+((X(d)+x0)/2-26)+'" y="'+(y-9)+'" width="52" height="17" fill="#DDD3BC"/>'+T((X(d)+x0)/2,y+5,l,15)}
+ s+=hd(202,12,'12 in')+hd(222,28.5,'28-1/2 in');
+ [12,28.5].forEach(function(d){s+='<line x1="'+X(d)+'" y1="'+Y(0)+'" x2="'+X(d)+'" y2="'+(d==12?196:216)+'" stroke="'+or+'" stroke-width="1" stroke-dasharray="3 3"/>'});
+ s+=T(X(g+1.5+J*.62),Y(12)-8,'SIX DECK BOARDS',15)+T(X(g+1.5+J/2),Y(7.4),'JOIST',16)+T(X(20.25),Y(1.4),'BEAMS',15)+'<text x="'+X(-8)+'" y="'+Y(1.6)+'" text-anchor="middle" '+DF+' font-size="16" fill="#fff" letter-spacing="1">SKID</text>'+T(X(-9.5),Y(-3.1),'BLOCK',14)+T(X(-7),Y(H+1.75)-5,'GRID',13);
+ s+='<circle cx="'+X(g+.75)+'" cy="'+Y(5.5)+'" r="5" fill="'+or+'" stroke="'+ink+'" stroke-width="1.5"/><line x1="'+X(g+.75)+'" y1="'+(Y(5.5)-5)+'" x2="'+X(9)+'" y2="72" stroke="'+ink+'" stroke-width="1.2"/>'+T(X(9)+6,66,'BACK RIM SITS ON THE SKIDS',15,' text-anchor="end"')+T(x0+5,234,'FLOOR EDGE',14,' text-anchor="start" fill="#B8420A"');
+ return s+'</svg>'}
+function checkSVG(){var k=9,x0=206,Pt=176,H=10.625,ink='#15140F',or='#E4570B',s='<svg viewBox="0 0 360 226" role="img" aria-label="Two checks on the sauna"><rect width="360" height="226" fill="#fff"/>';
+ function X(v){return x0-v*k}function Y(v){return Pt-v*k}
+ s+='<rect x="0" y="'+(Pt+22)+'" width="360" height="40" fill="#DDD3BC"/><line x1="0" y1="'+(Pt+22)+'" x2="360" y2="'+(Pt+22)+'" stroke="'+ink+'" stroke-width="2"/>';
+ s+='<rect x="'+X(13)+'" y="'+Pt+'" width="'+(360-X(13))+'" height="31.5" fill="#DEDBD2" stroke="'+ink+'" stroke-width="1.5"/>';
+ s+='<rect x="'+X(10.25)+'" y="'+Y(5.5)+'" width="'+(360-X(10.25))+'" height="'+(5.5*k)+'" fill="#B08A57" stroke="'+ink+'" stroke-width="1.5"/>';
+ s+='<rect x="'+X(-1.5)+'" y="'+Y(H-1.1)+'" width="'+(3*k)+'" height="'+((H-1.1-5.5)*k)+'" fill="#EFE2C2" stroke="'+ink+'" stroke-width="1.5"/><rect x="'+x0+'" y="'+Y(H)+'" width="'+(360-x0)+'" height="'+(1.1*k)+'" fill="#F3E4C4" stroke="'+ink+'" stroke-width="1.5"/><rect x="'+X(-15)+'" y="8" width="20" height="'+(Y(H)-8)+'" fill="'+ink+'"/>';
+ s+='<text x="'+X(-8)+'" y="'+(Y(H)-8)+'" text-anchor="middle" '+DF+' font-size="16" letter-spacing="2">LEDGE</text><text x="'+X(-8)+'" y="'+Y(2)+'" text-anchor="middle" '+DF+' font-size="16" fill="#fff" letter-spacing="2">SKID</text><text x="'+X(-8)+'" y="'+(Pt+21)+'" text-anchor="middle" '+DF+' font-size="14" letter-spacing="2">CONCRETE BLOCK</text>';
+ var ya=Y(5.5)-16;s+='<line x1="'+x0+'" y1="'+Y(H)+'" x2="'+x0+'" y2="'+(ya+10)+'" stroke="'+or+'" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="'+X(10.25)+'" y1="'+ya+'" x2="'+x0+'" y2="'+ya+'" stroke="'+or+'" stroke-width="3.5"/><line x1="'+X(10.25)+'" y1="'+(ya-9)+'" x2="'+X(10.25)+'" y2="'+(ya+16)+'" stroke="'+or+'" stroke-width="3.5"/><line x1="'+x0+'" y1="'+(ya-9)+'" x2="'+x0+'" y2="'+(ya+9)+'" stroke="'+or+'" stroke-width="3.5"/>';
+ s+='<circle cx="'+X(5.1)+'" cy="'+(ya-20)+'" r="16" fill="'+or+'" stroke="'+ink+'" stroke-width="2"/><text x="'+X(5.1)+'" y="'+(ya-13)+'" text-anchor="middle" '+DF+' font-size="22">A</text>';
+ var xb=X(12.2);s+='<line x1="'+xb+'" y1="'+Y(H)+'" x2="'+xb+'" y2="'+Pt+'" stroke="'+or+'" stroke-width="3.5"/><line x1="'+(xb-9)+'" y1="'+Y(H)+'" x2="'+x0+'" y2="'+Y(H)+'" stroke="'+or+'" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="'+(xb-9)+'" y1="'+Y(H)+'" x2="'+(xb+9)+'" y2="'+Y(H)+'" stroke="'+or+'" stroke-width="3.5"/><line x1="'+(xb-9)+'" y1="'+Pt+'" x2="'+(xb+9)+'" y2="'+Pt+'" stroke="'+or+'" stroke-width="3.5"/>';
+ s+='<circle cx="'+(xb-26)+'" cy="'+Y(H/2)+'" r="16" fill="'+or+'" stroke="'+ink+'" stroke-width="2"/><text x="'+(xb-26)+'" y="'+(Y(H/2)+7)+'" text-anchor="middle" '+DF+' font-size="22">B</text>';
  return s+'</svg>'}
 function bar(total,segs){var k=320/120,s='<svg viewBox="0 0 340 30" role="img"><rect x="10" y="3" width="'+(total*k)+'" height="24" fill="#fff" stroke="#15140F" stroke-width="1.5" stroke-dasharray="4 3"/>',x=10;
- segs.forEach(function(g){var w=g[0]*k;s+='<rect x="'+x+'" y="3" width="'+w+'" height="24" fill="'+(g[2]||'#E9C98F')+'" stroke="#15140F" stroke-width="1.5"/>';if(w>40&&g[1])s+='<text x="'+(x+w/2)+'" y="21" text-anchor="middle" '+DF+' font-size="15">'+g[1]+'</text>';x+=w});return s+'</svg>'}
+ segs.forEach(function(g){var w=g[0]*k;s+='<rect x="'+x+'" y="3" width="'+w+'" height="24" fill="'+(g[2]||'#E9C98F')+'" stroke="#15140F" stroke-width="1.5"/>';if(w>36&&g[1])s+='<text x="'+(x+w/2)+'" y="21" text-anchor="middle" '+DF+' font-size="15">'+g[1]+'</text>';x+=w});return s+'</svg>'}
 function cutRow(name,q,d,total,segs){return '<div class="cut"><div class="l"><b>'+name+'</b><span class="q">'+q+'</span></div><div class="d">'+d+'</div>'+bar(total,segs)+'</div>'}
-function cutSVG(o){var J=o.joist,j=[J,fi(J)],blk=[15.5,'15-1/2','#BFD7EA'],h='<div class="cuts">';
+function cutSVG(o){var J=o.joist,j=[J,fi(J)],blk=[15,'15','#BFD7EA'],h='<div class="cuts">';
  h+=cutRow('2x6 x 10 ft','x2','Each: three joists and one block.',120,[j,j,j,blk]);
  h+=cutRow('2x6 x 10 ft','x1','One joist.'+(o.sleep?' Two step sleepers.':' The rest: step sleepers if the step needs them.'),120,o.sleep?[j,[44.625,'44-5/8','#BFD7EA'],[44.625,'44-5/8','#BFD7EA']]:[j]);
  h+=cutRow('2x4 x 8 ft','x1','Two step sides.',96,[[47.75,'47-3/4'],[47.75,'47-3/4']]);
@@ -548,7 +620,7 @@ function stepSVG(o){var r=o.rise||6,k=9,G=196,top=G-2*r*k,bb=G-(r-4.5)*k,xr=214,
  s+='<line x1="'+(x+7)+'" y1="'+st+'" x2="'+xf+'" y2="'+st+'" stroke="#E4570B" stroke-width="1" stroke-dasharray="4 4"/><line x1="'+(x+7)+'" y1="'+top+'" x2="'+xr+'" y2="'+top+'" stroke="#E4570B" stroke-width="1" stroke-dasharray="4 4"/>';
  s+='<text x="'+(xf+46)+'" y="226" text-anchor="middle" '+DF+' font-size="14" fill="#4A463C">'+(o.sleep?'SLEEPERS ON STONE':'TAMPED STONE')+'</text>';
  return s+'</svg>'}
-var SVGS={felt:function(){return feltSVG()},spots:function(){return spotsSVG()},cut:function(o){return cutSVG(o)},path:function(o){return pathSVG(o)},step:function(o){return stepSVG(o)}};
+var SVGS={felt:function(){return feltSVG()},spots:function(o){return planSVG('spots',o)},pads:function(o){return planSVG('pads',o)},frame:function(o){return planSVG('frame',o)},side:function(o){return sideSVG(o)},check:function(){return checkSVG()},cut:function(o){return cutSVG(o)},path:function(o){return pathSVG(o)},step:function(o){return stepSVG(o)}};
 function V(x,o){return typeof x=='function'?x(o):x}
 
 /* ---------- views ---------- */
@@ -563,7 +635,7 @@ function card(j,i,nx){var d=S.done[j.id],st=S.steps[j.id]||[],k=st.filter(Boolea
  return '<button class="job'+(d?' done':i==nx?' next':'')+'" data-go="#/job/'+j.id+'"><span class="num">'+(d?'<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="square" style="margin-top:-8px"><path d="M4 13l5 5L20 6"/></svg>':(i+1))+'</span><span class="tx">'+(d?'<span class="tag">DONE</span>':i==nx?'<span class="tag">NEXT'+(k?' · '+k+' of '+V(j.steps,OUT()).length:'')+'</span>':'')+'<span class="t">'+j.t+'</span><span class="s">'+j.s+'</span></span><span class="go">›</span></button>'}
 
 var SECS=[['first','First'],['out','Outside: landing, step, path'],['in','Inside the sauna'],['steel','When the steel is here']];
-function home(){var nx=nextJob(),h='';SECS.forEach(function(s){h+='<div class="sec">'+s[1]+'</div>';JOBS.forEach(function(j,i){if(j.when==s[0])h+=card(j,i,nx)})});
+function home(){var nx=nextJob(),h='';SECS.forEach(function(s){h+='<div class="sec">'+s[1]+'</div>';if(s[0]=='out')h+='<div class="stop"><p><b>CHANGED 24 DEC</b>The skids stick out in front of the sauna. Landing slabs and beams moved to clear them. Jobs '+N('meas')+' and '+N('pads')+' to '+N('frame')+' start again.</p></div>';JOBS.forEach(function(j,i){if(j.when==s[0])h+=card(j,i,nx)})});
  return h+'<div class="sec">How to read this</div><div class="card"><div class="key">'+P('18')+'<span>Part number, as in the booklet</span>'+C('HS36')+'<span>Screw cup code</span>'+M('6 in')+'<span>A measurement</span></div></div>'+
  '<div class="card"><h3>Bring out once</h3><ul class="lines"><li>Drill, screw bits, 5/32 in drill bit</li><li>Level, tape measure, pencil, square</li><li>Hammer, stapler</li><li>Circular saw, hand saw</li><li>Shovel, tamper, string and stakes</li><li>Step ladder</li><li>Shop vac and extension cord</li></ul></div>'}
 
@@ -593,7 +665,7 @@ function screws(){var h='<div class="sec">Screws</div><p class="sum">Each kit cu
  '<div class="card"><h3>Already used up</h3><table><tr><th>Cup</th><th>Size</th><th>Was for</th></tr><tr><td>'+C('HS11')+'</td><td>1-3/8 in</td><td>Door</td></tr><tr><td>'+C('HS410')+'</td><td>4-3/4 in</td><td>Shell</td></tr></table></div>';
  return h}
 
-var LUMBER=[['6x6 x 8 ft','x3','Skids. In place under the sauna.'],['2x6 x 8 ft','x4','Two landing beams, two landing rims. Uncut.'],['2x6 x 10 ft','x3','Seven joists. Offcuts: two beam blocks, two step sleepers.'],['2x4 x 8 ft','x2','Step: two sides, five cross pieces, two cleats. About 3 ft spare.'],['5/4 decking x 8 ft','x6','Landing deck boards. Uncut.'],['5/4 ground contact x 8 ft','x1','Two step treads.'],['Plywood sheet','x1','Not for outside. Kneel on it while you work, then back to the garage.'],['Patio slabs, 15-3/4 in','x12','Four under the landing. The rest in the path.'],['3/4 in stone, bags','','Under every slab and under the step.']];
+var LUMBER=[['6x6 x 8 ft','x3','Skids. In place under the sauna.'],['2x6 x 8 ft','x4','Two landing beams, two landing rims. Uncut. The back rim sits on the skids.'],['2x6 x 10 ft','x3','Seven joists. Offcuts: two 15 in beam blocks, two step sleepers.'],['2x4 x 8 ft','x2','Step: two sides, five cross pieces, two cleats. About 3 ft spare.'],['5/4 decking x 8 ft','x6','Landing deck boards. Uncut.'],['5/4 ground contact x 8 ft','x1','Two step treads.'],['Plywood sheet','x1','Not for outside. Kneel on it while you work, then back to the garage.'],['Patio slabs, 15-3/4 in','x12','Four under the landing beams. The rest in the path.'],['3/4 in stone, bags','','Under every slab and under the step.']];
 function parts(){var h='<div class="sec">Lumber and slabs: every piece</div><div class="card"><table><tr><th>Piece</th><th class="r">Qty</th></tr>';
  LUMBER.forEach(function(p){h+='<tr><td>'+p[0]+'<br><span style="font-weight:500;color:#4A463C">'+p[2]+'</span></td><td class="r">'+p[1]+'</td></tr>'});
  h+='</table></div><div class="sec">Kit parts still to fit</div><div class="card"><table><tr><th>No.</th><th>Part</th><th class="r">Qty</th></tr>';
