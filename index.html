@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#15140F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sauna finish">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
+<title>Sauna finish</title>
+<style>
+:root{--paper:#F3EFE6;--card:#FFFDF8;--ink:#15140F;--soft:#4A463C;--orange:#E4570B;--green:#1E7B3C;--mark:#FFE169;--rule:rgba(21,20,15,.07);
+--disp:"DIN Condensed","DIN Alternate","Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif-condensed,sans-serif;
+--body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.35 var(--body);
+background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:24px 24px;
+padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;text-align:left}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--disp);text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper);padding:calc(8px + env(safe-area-inset-top)) 14px 0}
+.top .row{display:flex;align-items:center;justify-content:space-between;max-width:560px;margin:0 auto;min-height:44px}
+.brand{font:700 24px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
+.count{font:700 24px/1 var(--disp);background:var(--orange);color:var(--ink);padding:7px 10px 3px;letter-spacing:.03em}
+.count.all{background:var(--green);color:#fff}
+.cells{display:flex;gap:3px;max-width:560px;margin:8px auto 0;padding-bottom:8px}
+.cells i{flex:1;height:8px;background:#3a372f}
+.cells i.d{background:var(--green)}
+.cells i.n{background:var(--orange)}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);display:flex;padding-bottom:env(safe-area-inset-bottom);border-top:3px solid var(--ink)}
+.tabs button{flex:1;height:70px;color:var(--paper);font:700 21px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;text-align:center;border-right:1px solid #3a372f;padding-top:4px}
+.tabs button:last-child{border-right:0}
+.tabs button.on{background:var(--orange);color:var(--ink)}
+
+/* chips: black = part number, orange = screw cup, yellow = measurement */
+.p,.c{display:inline-block;font:700 .95em/1 var(--disp);letter-spacing:.03em;padding:.28em .42em .12em;border-radius:5px;white-space:nowrap;vertical-align:baseline}
+.p{background:var(--ink);color:#fff}
+.c{background:#fff;color:#B03F00;box-shadow:inset 0 0 0 2.5px var(--orange)}
+.m{background:var(--mark);font-weight:700;padding:0 .22em;white-space:nowrap;border-radius:2px}
+
+.sec{font:700 19px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.sec:after{content:"";flex:1;height:3px;background:var(--ink)}
+
+/* job cards */
+.job{display:flex;width:100%;background:var(--card);border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);margin:0 0 14px;min-height:86px;align-items:stretch;transition:transform .08s,box-shadow .08s}
+.job:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.job .num{flex:0 0 68px;background:var(--ink);color:var(--paper);font:700 46px/1 var(--disp);display:flex;align-items:center;justify-content:center;padding-top:8px}
+.job .tx{flex:1;padding:12px 12px 10px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.job .t{font:700 26px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.job .s{font-size:16.5px;line-height:1.25;color:var(--soft);font-weight:500}
+.job .go{flex:0 0 34px;display:flex;align-items:center;justify-content:center;font:700 34px/1 var(--disp)}
+.job.next{border-color:var(--orange);box-shadow:5px 5px 0 var(--orange)}
+.job.next .num{background:var(--orange);color:var(--ink)}
+.job.done .num{background:var(--green);color:#fff}
+.job.done .t{opacity:.55}
+.tag{align-self:flex-start;font:700 15px/1 var(--disp);letter-spacing:.12em;background:var(--orange);color:var(--ink);padding:4px 6px 1px}
+.job.done .tag{background:var(--green);color:#fff}
+
+.card{background:var(--card);border:2.5px solid var(--ink);padding:14px;margin:0 0 14px}
+.card h3{font-size:21px;letter-spacing:.1em;margin-bottom:10px}
+.lines{margin:0;padding:0;list-style:none}
+.lines li{padding:7px 0;border-top:1.5px solid rgba(21,20,15,.16);font-weight:600}
+.lines li:first-child{border-top:0;padding-top:0}
+.lines li span.x{font-weight:500;color:var(--soft)}
+.key{display:grid;grid-template-columns:auto 1fr;gap:9px 12px;align-items:center;font-weight:600}
+
+/* job page */
+.back{display:flex;align-items:center;gap:8px;width:100%;height:60px;font:700 23px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;padding-top:4px}
+.back b{font-size:38px;line-height:.8;margin-top:-6px}
+.head{display:flex;gap:14px;align-items:center;margin:2px 0 14px}
+.head .n{flex:0 0 66px;height:66px;background:var(--orange);color:var(--ink);font:700 48px/1 var(--disp);display:flex;align-items:center;justify-content:center;padding-top:8px}
+.head h1{font-size:38px}
+.sum{font-size:19px;font-weight:600;margin:0 0 14px}
+.pic{background:#fff;border:2.5px solid var(--ink);margin:0 0 12px;width:100%;display:block;position:relative}
+.pic img,.pic svg{width:100%;height:auto;display:block}
+.pic .cap{display:block;border-top:2.5px solid var(--ink);padding:9px 12px 8px;font-weight:700;font-size:17px;background:var(--card)}
+.pic .zoom{position:absolute;right:0;top:0;background:var(--ink);color:#fff;font:700 15px/1 var(--disp);letter-spacing:.1em;padding:7px 8px 4px}
+.get .rowp{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1.5px solid rgba(21,20,15,.16);font-weight:600}
+.get .rowp:first-of-type{border-top:0}
+.get .rowp .q{margin-left:auto;font:700 22px/1 var(--disp);white-space:nowrap;padding-left:8px}
+.get .rowp .d{display:block;font-weight:500;color:var(--soft);font-size:16.5px}
+.sub{font:700 16px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;margin:16px 0 6px;color:var(--soft)}
+.sub:first-child{margin-top:0}
+
+.step{display:flex;gap:14px;width:100%;background:var(--card);border:2.5px solid var(--ink);margin:0 0 10px;padding:12px;align-items:flex-start;min-height:76px}
+.step .box{flex:0 0 52px;height:52px;border:3px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;font:700 30px/1 var(--disp);padding-top:5px}
+.step .tx{flex:1;font-size:20px;line-height:1.3;font-weight:600;padding-top:1px}
+.step .tx small{display:block;font-size:17px;font-weight:500;margin-top:6px;color:var(--soft)}
+.step.on{background:#E9F3EA;border-color:var(--green)}
+.step.on .box{background:var(--green);border-color:var(--green);color:#fff}
+.step.on .tx{opacity:.6}
+.step .box svg{width:30px;height:30px;margin-top:-5px}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.step.on .box svg{animation:pop .18s ease-out}
+
+.stop{background:var(--orange);color:var(--ink);border:2.5px solid var(--ink);padding:12px 14px;margin:0 0 12px;font-weight:700;font-size:19px;line-height:1.3}
+.stop b{display:inline-block;background:var(--ink);color:#fff;font:700 17px/1 var(--disp);letter-spacing:.14em;padding:5px 7px 2px;margin-right:8px;vertical-align:2px}
+.stop p{margin:0}.stop p+p{margin-top:8px}
+.when{border:3px solid var(--green);background:#fff;padding:12px 14px;margin:0 0 14px;font-weight:700;font-size:19px}
+.when b{display:block;font:700 16px/1 var(--disp);letter-spacing:.14em;color:var(--green);margin-bottom:5px}
+.big{display:block;width:100%;min-height:74px;background:var(--ink);color:#fff;font:700 28px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 10px 2px;margin:0 0 12px;box-shadow:5px 5px 0 var(--orange)}
+.big.ready{background:var(--green);box-shadow:5px 5px 0 var(--ink)}
+.big.undo{background:#fff;color:var(--ink);border:2.5px solid var(--ink);box-shadow:none;font-size:22px}
+.big:active{transform:translate(3px,3px)}
+.lock{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;font-weight:700;margin:4px 0 14px}
+.lock i{flex:0 0 58px;height:32px;border:2.5px solid var(--ink);background:#fff;position:relative;border-radius:18px}
+.lock i:after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:var(--ink);transition:left .12s}
+.lock.on i{background:var(--green)}.lock.on i:after{left:29px;background:#fff}
+
+/* screws */
+.scr{padding:10px 0 4px;border-top:1.5px solid rgba(21,20,15,.16)}
+.scr:first-of-type{border-top:0}
+.scr .l{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-weight:700;font-size:19px}
+.scr .l .q{margin-left:auto;font:700 22px/1 var(--disp);white-space:nowrap}
+.scr .u{font-weight:500;color:var(--soft);font-size:16.5px;margin-top:2px}
+.scr svg,.ruler{width:100%;height:auto;display:block}
+.gl{stroke:rgba(21,20,15,.16);stroke-width:1}
+table{width:100%;border-collapse:collapse;font-size:17px}
+td,th{text-align:left;padding:8px 6px;border-top:1.5px solid rgba(21,20,15,.16);vertical-align:top;font-weight:600}
+th{font:700 15px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;border-top:0;color:var(--soft)}
+td.r,th.r{text-align:right;white-space:nowrap}
+
+/* buy */
+.calc label{display:block;font-weight:700;margin:0 0 6px}
+.calc input{width:100%;height:68px;border:3px solid var(--ink);background:#fff;font:700 34px/1 var(--disp);padding:8px 12px 0;color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.seg{display:flex;gap:8px;margin:0 0 12px}
+.seg button{flex:1;height:60px;border:3px solid var(--ink);background:#fff;font:700 24px/1 var(--disp);text-align:center;padding-top:5px}
+.seg button.on{background:var(--ink);color:#fff}
+.res{background:var(--ink);color:#fff;padding:14px;margin-top:4px}
+.res .n{font:700 64px/.9 var(--disp);color:var(--mark)}
+.res .t{font-weight:700;font-size:19px}
+.res p{margin:8px 0 0;font-weight:600}
+.tick{display:flex;gap:12px;width:100%;align-items:flex-start;padding:10px 0;border-top:1.5px solid rgba(21,20,15,.16);min-height:62px}
+.tick:first-of-type{border-top:0}
+.tick .box{flex:0 0 42px;height:42px;border:3px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center}
+.tick .box svg{width:24px;height:24px}
+.tick.on .box{background:var(--green);border-color:var(--green)}
+.tick .tx{font-weight:700;font-size:19px;line-height:1.25}
+.tick .tx small{display:block;font-weight:500;font-size:16.5px;color:var(--soft);margin-top:3px}
+.tick.on .tx{opacity:.6}
+.shop{border-top:1.5px solid rgba(21,20,15,.16);padding:12px 0}
+.shop:first-of-type{border-top:0;padding-top:0}
+.shop .nm{font:700 24px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.shop .h{font-weight:600;margin:4px 0 9px}
+.call{display:flex;align-items:center;justify-content:center;gap:10px;height:62px;background:var(--ink);color:#fff;text-decoration:none;font:700 27px/1 var(--disp);letter-spacing:.06em;padding-top:5px}
+.call:active{background:var(--orange);color:var(--ink)}
+.say{background:#fff;border:2.5px dashed var(--ink);padding:12px 14px;font-weight:700;font-size:19px;line-height:1.35}
+
+/* zoom overlay */
+.ov{position:fixed;inset:0;z-index:50;background:#fff;display:none;flex-direction:column}
+.ov.show{display:flex}
+.ov .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
+.ov .sc img{width:100%;max-width:none;height:auto;transition:width .12s}
+.ov .sc.z img{width:240%}
+.ov .bar{display:flex;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+.ov .bar button{flex:1;height:70px;color:#fff;font:700 23px/1 var(--disp);letter-spacing:.1em;text-align:center;padding-top:4px}
+.ov .bar button+button{background:var(--orange);color:var(--ink)}
+main{animation:in .16s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main,.step.on .box svg{animation:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="row"><div class="brand">Sauna finish</div><div class="count" id="count"></div></div><div class="cells" id="cells"></div></div>
+<main class="wrap" id="app"></main>
+<nav class="tabs" id="tabs">
+<button data-go="#/">Jobs</button><button data-go="#/screws">Screws</button><button data-go="#/parts">Parts</button><button data-go="#/buy">Buy</button>
+</nav>
+<div class="ov" id="ov"><div class="sc" id="ovsc"><img id="ovimg" alt=""></div><div class="bar"><button id="ovz">Bigger</button><button id="ovx">Close</button></div></div>
+
+<script>
+/* ---------- content ---------- */
+var P=function(n){return '<span class="p">'+n+'</span>'},C=function(n){return '<span class="c">'+n+'</span>'},M=function(n){return '<span class="m">'+n+'</span>'};
+
+var SCREWS={
+ NF:{cup:'NF',what:'Felt nail',inch:'5/8 in',mm:'2.8 x 15 mm',len:.59,d:2.8,kind:'nail',look:'Short nail, wide flat head.',have:'1 kg bag'},
+ HS10:{cup:'HS10',what:'Screw',inch:'1 in',mm:'3.5 x 25 mm',len:.98,d:3.5,look:'Thin. The shortest screw.',have:'9'},
+ HS12:{cup:'HS12',what:'Screw',inch:'1-9/16 in',mm:'3.5 x 40 mm',len:1.57,d:3.5,look:'Thin.',have:'20'},
+ HS34:{cup:'HS34',what:'Screw',inch:'2 in',mm:'4.5 x 50 mm',len:1.97,d:4.5,look:'Thick.',have:'16'},
+ HS35:{cup:'HS35',what:'Screw',inch:'2-3/8 in',mm:'4.5 x 60 mm',len:2.36,d:4.5,look:'Thick. The big pile.',have:'230'},
+ HS36:{cup:'HS36',what:'Screw',inch:'2-3/4 in',mm:'4.5 x 70 mm',len:2.76,d:4.5,look:'Thick. 3/8 in longer than HS35.',have:'42'},
+ ROOF:{cup:'ROOF',what:'Roofing screw',inch:'1 in',mm:'bought, not in the kit',len:1,d:4.8,kind:'hex',look:'Hex head with a rubber washer.',have:'bag'}
+};
+var USE={NF:'Felt',HS10:'Vent grilles',HS12:'Heater plates',HS34:'Benches',HS35:'Trim',HS36:'Bench supports, benches',ROOF:'Steel roof'};
+
+var JOBS=[
+{id:'vac',t:'Vacuum the floor',when:'now',s:'Roofing grit is on the floor. Get it out before more boots go in.',
+ tools:['Shop vac (inside the house)','Extension cord'],
+ steps:['Bring the shop vac out from the house.','Vacuum the whole sauna floor.<small>Run the nozzle along every gap between the boards.</small>','Vacuum the porch boards.','Knock your boots clean each time before you step in.'],
+ done:'No grit under your boots.'},
+
+{id:'felt',t:'Felt: nail it down',when:'now',s:'The felt is loose. Nail it so wind cannot lift it. The steel goes over it later.',
+ pics:[{svg:'felt',cap:'Roof from above. Dots are nails, every '+'6 in.'},{src:'felt-manual',cap:'Booklet: three strips across the roof'}],
+ parts:[{n:'27',d:'Felt. Already on the roof in 3 strips.',q:''}],
+ screws:[{id:'NF',q:'about 120'}],
+ tools:['Hammer','Step ladder','Tape measure'],
+ steps:['Check each strip overlaps the next by '+M('4 in')+' or more, and reaches both rails.',
+  'Roofing sealant on hand? One line inside each overlap, then press it down.<small>None on hand: skip this. The steel will cover the overlaps.</small>',
+  'Nail both overlaps, from one rail over the top to the other rail.<small>One nail every '+M('6 in')+', through both layers.</small>',
+  'Nail the front edge and the back edge the same way.<small>Keep the nails '+M('1 in')+' in from the edge.</small>',
+  'Nail the strip ends along both rails, every '+M('6 in')+'.'],
+ stop:['Stay off the roof when there is frost or snow on it. Work from the ladder and move it often.','Cold felt cracks. Do not fold it or bend it sharply.','A steel band runs under the felt near the front and near the back. Nail beside it, never into it.'],
+ done:'Pull any edge by hand: nothing lifts.'},
+
+{id:'vents',t:'Vents',when:'now',s:'The back wall has two round holes: one high, one low.',
+ pics:[{src:'vents-main',cap:'Booklet step 8: where the two holes are'},{src:'vents-detail',cap:'15 inside at the high hole. 14 is the grille.'}],
+ parts:[{n:'14',d:'Round grille',q:'x3'},{n:'15',d:'Closing vent (disc and ring)',q:'x1'}],
+ screws:[{id:'HS10',q:'9'}],
+ tools:['Drill with a screw bit'],
+ steps:['High hole, inside: closing vent '+P('15')+'.<small>It has its own fixings. None in its bag? Stop and ask.</small>',
+  'High hole, outside: one grille '+P('14')+'. 3 screws '+C('HS10')+'.',
+  'Low hole, outside: one grille '+P('14')+'. 3 screws '+C('HS10')+'.',
+  'Low hole, inside: the last grille '+P('14')+'. 3 screws '+C('HS10')+'.<small>Turn it a little so its screws miss the screws coming in from outside.</small>'],
+ done:'Closing vent opens and shuts. No grille rattles.'},
+
+{id:'sup',t:'Bench supports',when:'now',s:'Three frames each side carry the benches. Six blocks on the walls carry the frames.',
+ pics:[{src:'supports-16-17',cap:'Booklet step 9: looking at the back wall. 17.a left, 17.b right.'},{src:'supports-blocks',cap:'Blocks 18: three on each side wall, 2 screws each'},{src:'supports-1870',cap:'One side wall: frames below, a block above each'},{src:'supports-fix',cap:'Feet of 17.a and 17.b screwed to the floor'}],
+ parts:[{n:'16',d:'End frame',q:'x4'},{n:'17.a',d:'Middle frame, left side',q:'x1'},{n:'17.b',d:'Middle frame, right side',q:'x1'},{n:'18',d:'Block '+M('6-1/4 x 1-3/4 x 1-3/4 in'),q:'x6'}],
+ screws:[{id:'HS36',q:'16',note:'12 for the blocks, 4 for the feet of 17.a and 17.b'}],
+ tools:['Drill with a screw bit','5/32 in drill bit (4 mm) for pilot holes','Level','Pencil','Tape measure'],
+ steps:['One side at a time. Stand three frames along the wall: '+P('16')+' at the back, '+P('17')+' in the middle, '+P('16')+' at the front.<small>'+P('17.a')+' is the left side, '+P('17.b')+' the right, as you face the back wall.</small>',
+  'Lay the wide bench on top: '+P('19.a')+' on the left, '+P('19.b')+' on the right. Slide the frames until it sits flat, with a frame near each end.',
+  'Level each frame arm. Pencil the wall under the wall end of each arm.',
+  'Take the bench off. Screw a block '+P('18')+' at each mark: 2 screws '+C('HS36')+'.<small>Drill a pilot hole through the block first.</small>',
+  'Screw the feet of '+P('17.a')+' and '+P('17.b')+' to the floor: 2 screws '+C('HS36')+' each.',
+  'Do the other side. Check left is level with right.<small>Top of the wide bench ends up about '+M('33-1/2 in')+' above the floor.</small>'],
+ stop:['The booklet marks 1870 on this step. Skip that number. Set the frames by the bench itself.'],
+ done:'Six blocks on. Every frame solid. Left level with right.'},
+
+{id:'bench',t:'Benches',when:'now',s:'Wide benches on top, narrow benches below, backrests on the walls.',
+ pics:[{src:'benches-main',cap:'Booklet step 10: looking at the back wall'},{src:'benches-screws',cap:'Booklet screw boxes for this step'}],
+ parts:[{n:'19.a',d:'Wide bench, left. '+M('67 x 22 x 5 in'),q:'x1'},{n:'19.b',d:'Wide bench, right. '+M('67 x 22 x 5 in'),q:'x1'},{n:'20.a',d:'Narrow bench, left. '+M('67 x 9-1/2 x 5 in'),q:'x1'},{n:'20.b',d:'Narrow bench, right. '+M('67 x 9-1/2 x 5 in'),q:'x1'},{n:'21',d:'Backrest. '+M('67 x 10-5/8 in'),q:'x2'},{n:'22',d:'Strip. '+M('67 x 3-1/2 in'),q:'x4'}],
+ screws:[{id:'HS34',q:'12'},{id:'HS36',q:'18'}],
+ tools:['Drill with a screw bit','5/32 in drill bit (4 mm) for pilot holes','Level'],
+ steps:['Wide benches on top: '+P('19.a')+' left, '+P('19.b')+' right.',
+  'Narrow benches below: '+P('20.a')+' left, '+P('20.b')+' right.<small>Top of the narrow bench is about '+M('17-3/4 in')+' above the floor.</small>',
+  'Strips '+P('22')+': two each side, between the wide and the narrow bench.',
+  'Backrests '+P('21')+': one on each side wall, above the wide bench.',
+  'Screw it all as the booklet boxes show: 12 screws '+C('HS34')+', 18 screws '+C('HS36')+'.<small>Pilot hole first, every time.</small>'],
+ done:'Sit on every bench. Nothing rocks.'},
+
+{id:'grid',t:'Floor grids, heater plates',when:'now',s:'Grids on the floor between the benches. Two metal plates where the stove will stand.',
+ pics:[{src:'grids',cap:'Booklet step 11: floor grids'},{src:'plates',cap:'Booklet step 11: heater plates'}],
+ parts:[{n:'23.a',d:'Floor grid. '+M('35-1/2 x 23-1/2 in'),q:'x1'},{n:'23.b',d:'Floor grid. '+M('35-1/2 x 42-3/4 in'),q:'x1'},{n:'24.a',d:'Plate, floor. '+M('23-1/2 in')+' square',q:'x1'},{n:'24.b',d:'Plate, wall. '+M('47-1/4 x 23-1/2 in'),q:'x1'},{n:'O',d:'Spacer',q:'x4'}],
+ screws:[{id:'HS12',q:'20'}],
+ tools:['Drill with a screw bit'],
+ steps:['Grids '+P('23.a')+' and '+P('23.b')+' on the floor. Same gap each side.',
+  'Plate '+P('24.a')+' on the floor, as the picture shows.',
+  'Plate '+P('24.b')+' on the back wall, standing off on 4 spacers '+P('O')+'.',
+  'Fix with 20 screws '+C('HS12')+'.'],
+ stop:['Leave the guard off: parts '+P('25.a')+' and '+P('25.b')+'. It waits for the stove.'],
+ done:'Grids lie flat. Both plates on.'},
+
+{id:'front',t:'Front grid',when:'now',s:'The grid on the ledge outside the door.',
+ pics:[{src:'front-grid',cap:'Booklet step 15'}],
+ parts:[{n:'23.c',d:'Front grid. '+M('54-3/8 x 13-3/4 x 1-3/4 in'),q:'x1'}],
+ tools:['No tools needed'],
+ steps:['Set grid '+P('23.c')+' on the front ledge, outside the door.','Swing the door open over it.'],
+ done:'Door swings clear of the grid.'},
+
+{id:'steel',t:'Steel roof',when:'steel',s:'Five ribbed sheets over the felt. Top sheet first. Two people.',
+ pics:[{src:'steel-order',cap:'From the front: the order the sheets go on'},{src:'steel-3d',cap:'Ribs run front to back'}],
+ parts:[{n:'BUY',d:'Ribbed steel sheet, 8 ft long',q:'x5'},{n:'BUY',d:'Butyl lap tape',q:'2 rolls'}],
+ screws:[{id:'ROOF',q:'about 100'}],
+ tools:['Drill with a 1/4 in hex driver bit','Gloves: the edges cut','Tape measure and marker','Two ladders, two people'],
+ steps:['Mark the centre line of the roof, front to back.',
+  'Sheet 1 on top, ribs front to back, centred on the line.<small>Same overhang front and back: about '+M('4-5/8 in')+' each end.</small>',
+  'Screw sheet 1 down the middle only: one row each side of the centre rib.<small>Leave both long edges loose.</small>',
+  'Sheets 2 and 3: lap tape on the top rib. Slide each up under sheet 1 by one rib. Push it round the shoulder by hand. Screw through the overlap.',
+  'Sheets 4 and 5: the same, up under 2 and 3.',
+  'Last: screws along the bottom edge of 4 and 5, one every '+M('16 in')+'.'],
+ stop:[M('1 in')+' screws only. A longer screw comes through into the hot room.','Screws go in the flat beside a rib. Snug, washer just squashed.','No screw on a band line: '+M('14-1/2 in')+' from the front of the wood, '+M('2-3/4 in')+' from the back.','Screw spins and will not bite? Move it '+M('1 in')+'.','No hole for a stove pipe.','Wind: not in gusts. A loose sheet is a sail with sharp edges.'],
+ done:'Five sheets on. Every overlap taped and screwed.'},
+
+{id:'trim',t:'Trim',when:'steel',s:'A ring of trim on the front end and on the back end.',
+ pics:[{src:'trim-front',cap:'Booklet step 14: front'},{src:'trim-back',cap:'Booklet step 14: back'},{src:'trim-detail',cap:'Same overhang inside and outside'}],
+ parts:[{n:'30.1 to 30.12',d:'Trim pieces. Two of each number.',q:'x24'}],
+ screws:[{id:'HS35',q:'72'}],
+ tools:['Drill with a screw bit','5/32 in drill bit (4 mm) for pilot holes','Hand saw','Step ladder'],
+ steps:['Lay the pieces out by number, '+P('30.1')+' to '+P('30.12')+'. Two sets: front and back.',
+  'Fit them in the order the arrows show in the picture.',
+  'Centre each piece on the end of the wood: same overhang inside and outside.',
+  'Saw the last piece to fit.',
+  '72 screws '+C('HS35')+'. Pilot hole first.'],
+ done:'Both ends trimmed all the way round.'}
+];
+
+var PARTS=[['14','Round grille','','x3','vents'],['15','Closing vent','','x1','vents'],['16','End frame','','x4','sup'],['17.a','Middle frame, left','','x1','sup'],['17.b','Middle frame, right','','x1','sup'],['18','Block','6-1/4 x 1-3/4 x 1-3/4 in','x6','sup'],
+['19.a','Wide bench, left','67 x 22 x 5 in','x1','bench'],['19.b','Wide bench, right','67 x 22 x 5 in','x1','bench'],['20.a','Narrow bench, left','67 x 9-1/2 x 5 in','x1','bench'],['20.b','Narrow bench, right','67 x 9-1/2 x 5 in','x1','bench'],['21','Backrest','67 x 10-5/8 in','x2','bench'],['22','Strip','67 x 3-1/2 in','x4','bench'],
+['23.a','Floor grid','35-1/2 x 23-1/2 in','x1','grid'],['23.b','Floor grid','35-1/2 x 42-3/4 in','x1','grid'],['23.c','Front grid','54-3/8 x 13-3/4 in','x1','front'],['24.a','Heater plate, floor','23-1/2 in square','x1','grid'],['24.b','Heater plate, wall','47-1/4 x 23-1/2 in','x1','grid'],['O','Spacer','','x4','grid'],
+['30.1 to 30.12','Trim','two of each','x24','trim']];
+
+var SHOPS=[
+ {n:'Home Depot, Orillia',h:'Thu 24 Dec: closes 5 pm.',tel:'7053276500',show:'705 327 6500'},
+ {n:'Home Depot, Bracebridge',h:'Call for today’s closing time.',tel:'7056465600',show:'705 646 5600'},
+ {n:'Home Depot, Huntsville',h:'Call for today’s closing time.',tel:'7057885000',show:'705 788 5000'},
+ {n:'Chamberlain Timber Mart, Gravenhurst',h:'Closed 23 to 28 Dec. Open Tue 29 Dec, 8 to 5. Closed 30 Dec to 3 Jan. Their ribbed sheet covers 32 in.',tel:'7056874007',show:'705 687 4007'},
+ {n:'Ontario Metal Roofing Sales',h:'Closed for the holidays. Back in the new year. Their ribbed sheet covers 35 in.',tel:'7053233322',show:'705 323 3322'}
+];
+var BUY=[['steel','Ribbed steel roofing sheets, 8 ft long','SHEETS'],['screws','Roofing screws with rubber washers, 1 in. Bag of 250.','Not longer than 1 in.'],['tape','Butyl lap tape','TAPE'],['bit','1/4 in hex driver bit','Skip it if the drill kit has one.'],['gloves','Work gloves that grip','Sheet edges cut.']];
+
+/* ---------- state ---------- */
+var KEY='sauna-finish-1',S={steps:{},done:{},buy:{},girth:'',cov:36,lock:true};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv)for(var k in sv)S[k]=sv[k]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function buzz(){if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
+var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="square"><path d="M4 13l5 5L20 6"/></svg>';
+
+/* ---------- drawings ---------- */
+function ruler(){var x0=40,s='<svg class="ruler" viewBox="0 0 350 38" role="img" aria-label="Inch ruler"><rect x="'+x0+'" y="0" width="300" height="24" fill="#FFE169"/>';
+ for(var i=0;i<=24;i++){var x=x0+i*12.5,h=i%8==0?24:i%4==0?16:i%2==0?11:7;s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+h+'" stroke="#15140F" stroke-width="'+(i%8==0?2.2:1.4)+'"/>'}
+ for(var j=0;j<=3;j++)s+='<text x="'+(x0+j*100)+'" y="37" text-anchor="middle" font-family="DIN Condensed,Avenir Next Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="15" fill="#15140F">'+j+(j==3?' in':'')+'</text>';
+ return s+'</svg>'}
+function screw(o){var x0=40,y=19,L=o.len*100,d=o.d*100/25.4,s='<svg viewBox="0 0 350 38" role="img" aria-label="'+o.cup+' '+o.inch+'">',i;
+ for(i=0;i<=3;i++)s+='<line class="gl" x1="'+(x0+i*100)+'" y1="0" x2="'+(x0+i*100)+'" y2="38"/>';
+ var ink='#15140F',tip=Math.min(10,L*.2),a,b;
+ if(o.kind=='nail'){s+='<rect x="'+(x0-1)+'" y="'+(y-14)+'" width="5" height="28" fill="'+ink+'"/><rect x="'+(x0+4)+'" y="'+(y-d/2)+'" width="'+(L-4-tip)+'" height="'+d+'" fill="'+ink+'"/><path d="M'+(x0+L-tip)+' '+(y-d/2)+'L'+(x0+L)+' '+y+'L'+(x0+L-tip)+' '+(y+d/2)+'Z" fill="'+ink+'"/>'}
+ else{
+  if(o.kind=='hex'){s+='<rect x="'+(x0-19)+'" y="'+(y-11)+'" width="14" height="22" fill="'+ink+'"/><line x1="'+(x0-19)+'" y1="'+(y-4)+'" x2="'+(x0-5)+'" y2="'+(y-4)+'" stroke="#fff" stroke-width="1.2"/><line x1="'+(x0-19)+'" y1="'+(y+4)+'" x2="'+(x0-5)+'" y2="'+(y+4)+'" stroke="#fff" stroke-width="1.2"/><rect x="'+(x0-5)+'" y="'+(y-16)+'" width="5" height="32" fill="#E4570B"/>';a=x0}
+  else{var hd=d*.7;s+='<path d="M'+x0+' '+(y-d)+'L'+x0+' '+(y+d)+'L'+(x0+hd)+' '+(y+d/2)+'L'+(x0+hd)+' '+(y-d/2)+'Z" fill="'+ink+'"/>';a=x0+hd}
+  b=x0+L-tip;s+='<rect x="'+a+'" y="'+(y-d/2)+'" width="'+(b-a)+'" height="'+d+'" fill="#fff" stroke="'+ink+'" stroke-width="2"/><path d="M'+b+' '+(y-d/2)+'L'+(x0+L)+' '+y+'L'+b+' '+(y+d/2)+'Z" fill="'+ink+'"/>';
+  var t0=(o.kind=='hex'||o.len<1.7)?a+3:a+(b-a)*.38;for(var x=t0;x<b-1;x+=5.5)s+='<line x1="'+x+'" y1="'+(y-d/2-2.5)+'" x2="'+(x+3.5)+'" y2="'+(y+d/2+2.5)+'" stroke="'+ink+'" stroke-width="2"/>'}
+ return s+'</svg>'}
+function screwRow(id,q,note){var o=SCREWS[id];return '<div class="scr"><div class="l">'+C(o.cup)+' '+M(o.inch)+'<span>'+o.what.toLowerCase()+'</span><span class="q">'+(q||o.have)+'</span></div>'+screw(o)+'<div class="u">'+o.look+(note?' '+note+'.':'')+'</div></div>'}
+
+function feltSVG(){var s='<svg viewBox="0 0 360 344" role="img" aria-label="Felt nailing plan"><rect width="360" height="344" fill="#fff"/>',f='font-family="DIN Condensed,Avenir Next Condensed,Arial Narrow,sans-serif" font-weight="700"',x,y;
+ s+='<text x="180" y="24" text-anchor="middle" '+f+' font-size="18" letter-spacing="2">BACK</text><text x="180" y="336" text-anchor="middle" '+f+' font-size="18" letter-spacing="2">FRONT (DOOR)</text>';
+ s+='<rect x="34" y="34" width="14" height="280" fill="#15140F"/><rect x="312" y="34" width="14" height="280" fill="#15140F"/>';
+ s+='<text transform="translate(22 174) rotate(-90)" text-anchor="middle" '+f+' font-size="17" letter-spacing="2">RAIL</text><text transform="translate(344 174) rotate(90)" text-anchor="middle" '+f+' font-size="17" letter-spacing="2">RAIL</text>';
+ s+='<rect x="48" y="34" width="264" height="280" fill="#DDD9CE" stroke="#15140F" stroke-width="2"/>';
+ [126,218].forEach(function(v){s+='<rect x="48" y="'+(v-10)+'" width="264" height="20" fill="#B9B4A6"/><line x1="48" y1="'+(v-10)+'" x2="312" y2="'+(v-10)+'" stroke="#15140F" stroke-width="1.5"/><line x1="48" y1="'+(v+10)+'" x2="312" y2="'+(v+10)+'" stroke="#15140F" stroke-width="1.5" stroke-dasharray="5 4"/>'});
+ s+='<line x1="48" y1="272" x2="312" y2="272" stroke="#E4570B" stroke-width="5" stroke-dasharray="12 7"/><line x1="48" y1="56" x2="312" y2="56" stroke="#E4570B" stroke-width="5" stroke-dasharray="12 7"/>';
+ function dot(a,b){s+='<circle cx="'+a+'" cy="'+b+'" r="3.8" fill="#15140F"/>'}
+ for(x=62;x<=300;x+=17){dot(x,42);dot(x,306);dot(x,126);dot(x,218)}
+ for(y=60;y<=292;y+=17.8){dot(56,y);dot(304,y)}
+ s+='<text x="180" y="96" text-anchor="middle" '+f+' font-size="21">STRIP 3</text><text x="180" y="180" text-anchor="middle" '+f+' font-size="21">STRIP 2</text><text x="180" y="254" text-anchor="middle" '+f+' font-size="21">STRIP 1</text>';
+ [126,218].forEach(function(v){s+='<rect x="104" y="'+(v-11)+'" width="152" height="22" fill="#fff"/><text x="180" y="'+(v+7)+'" text-anchor="middle" '+f+' font-size="17" letter-spacing="1">OVERLAP: NAIL IT</text>'});
+ s+='<rect x="92" y="261" width="176" height="22" fill="#fff"/><text x="180" y="279" text-anchor="middle" '+f+' font-size="17" letter-spacing="1" fill="#B03F00">STEEL BAND: NO NAILS</text>';
+ return s+'</svg>'}
+
+/* ---------- views ---------- */
+var app=document.getElementById('app');
+function nextJob(){for(var i=0;i<JOBS.length;i++)if(!S.done[JOBS[i].id])return i;return -1}
+function chrome(){var n=0,nx=nextJob(),c='';JOBS.forEach(function(j,i){if(S.done[j.id])n++;c+='<i class="'+(S.done[j.id]?'d':i==nx?'n':'')+'"></i>'});
+ var el=document.getElementById('count');el.textContent=n+' / '+JOBS.length+' done';el.className='count'+(n==JOBS.length?' all':'');document.getElementById('cells').innerHTML=c;
+ var h=location.hash||'#/',t=h.indexOf('#/screws')==0?'#/screws':h.indexOf('#/parts')==0?'#/parts':h.indexOf('#/buy')==0?'#/buy':'#/';
+ [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.className=b.getAttribute('data-go')==t?'on':''})}
+
+function card(j,i,nx){var d=S.done[j.id],st=S.steps[j.id]||[],k=st.filter(Boolean).length;
+ return '<button class="job'+(d?' done':i==nx?' next':'')+'" data-go="#/job/'+j.id+'"><span class="num">'+(d?'<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="square" style="margin-top:-8px"><path d="M4 13l5 5L20 6"/></svg>':(i+1))+'</span><span class="tx">'+(d?'<span class="tag">DONE</span>':i==nx?'<span class="tag">NEXT'+(k?' · '+k+' of '+j.steps.length:'')+'</span>':'')+'<span class="t">'+j.t+'</span><span class="s">'+j.s+'</span></span><span class="go">›</span></button>'}
+
+function home(){var nx=nextJob(),a='',b='';JOBS.forEach(function(j,i){if(j.when=='now')a+=card(j,i,nx);else b+=card(j,i,nx)});
+ return '<div class="sec">Today</div>'+a+'<div class="sec">When the steel is here</div>'+b+
+ '<div class="sec">How to read this</div><div class="card"><div class="key">'+P('18')+'<span>Part number, as in the booklet</span>'+C('HS36')+'<span>Screw cup code</span>'+M('6 in')+'<span>A measurement</span></div></div>'+
+ '<div class="card"><h3>Bring out once</h3><ul class="lines"><li>Drill, screw bits, 5/32 in drill bit</li><li>Level, tape measure, pencil</li><li>Hammer</li><li>Step ladder</li><li>Shop vac and extension cord</li><li>Hand saw</li></ul></div>'}
+
+function job(id){var i=-1;JOBS.forEach(function(j,n){if(j.id==id)i=n});if(i<0)return home();var j=JOBS[i],st=S.steps[id]||(S.steps[id]=[]),h='';
+ h+='<button class="back" data-go="#/"><b>‹</b> All jobs</button><div class="head"><div class="n">'+(i+1)+'</div><h1>'+j.t+'</h1></div><p class="sum">'+j.s+'</p>';
+ (j.pics||[]).forEach(function(p){h+=p.svg?'<div class="pic">'+feltSVG()+'<span class="cap">'+p.cap+'</span></div>':'<button class="pic" data-img="./img/'+p.src+'.jpg"><span class="zoom">TAP TO ENLARGE</span><img src="./img/'+p.src+'.jpg" alt="'+p.cap.replace(/"/g,'')+'" loading="lazy"><span class="cap">'+p.cap+'</span></button>'});
+ h+='<div class="sec">Get these</div><div class="card get">';
+ if(j.parts){h+='<div class="sub">Parts</div>';j.parts.forEach(function(p){h+='<div class="rowp"><span>'+P(p.n)+'</span><span>'+p.d+'</span><span class="q">'+p.q+'</span></div>'})}
+ if(j.screws){h+='<div class="sub">Screws</div>'+ruler();j.screws.forEach(function(s){h+=screwRow(s.id,s.q,s.note)})}
+ h+='<div class="sub">Tools</div><ul class="lines">'+j.tools.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>';
+ if(j.stop)h+='<div class="stop">'+j.stop.map(function(t,n){return '<p>'+(n==0?'<b>WATCH</b>':'')+t+'</p>'}).join('')+'</div>';
+ h+='<div class="sec">Steps</div>';
+ j.steps.forEach(function(t,n){h+='<button class="step'+(st[n]?' on':'')+'" data-step="'+n+'"><span class="box">'+(st[n]?CHECK:(n+1))+'</span><span class="tx">'+t+'</span></button>'});
+ h+='<div class="when"><b>DONE WHEN</b>'+j.done+'</div>';
+ var all=j.steps.every(function(_,n){return st[n]});
+ h+=S.done[id]?'<button class="big undo" data-done="0">Done. Tap to undo</button>':'<button class="big'+(all?' ready':'')+'" data-done="1">Job done</button>';
+ h+='<button class="lock'+(S.lock?' on':'')+'" data-lock="1"><i></i><span>Keep the screen on</span></button>';
+ return h}
+
+function screws(){var h='<div class="sec">Screws</div><p class="sum">Each cup has a code. In doubt, lay the screw on a tape measure.</p><div class="card">'+ruler();
+ ['NF','HS10','HS12','HS34','HS35','HS36','ROOF'].forEach(function(id){h+=screwRow(id,null,'For: '+USE[id].toLowerCase())});
+ h+=ruler()+'</div><div class="card"><h3>Pilot holes</h3><ul class="lines"><li>Thick screws '+C('HS34')+' '+C('HS35')+' '+C('HS36')+': drill first with a '+M('5/32 in')+' bit (4 mm).</li><li>Drill through the piece you are fixing, not into the wall.</li><li>Thin screws: no pilot hole.</li></ul></div>'+
+ '<div class="card"><h3>Easy to mix up</h3><ul class="lines"><li>'+C('HS35')+' '+M('2-3/8 in')+' and '+C('HS36')+' '+M('2-3/4 in')+'</li><li>'+C('HS34')+' '+M('2 in')+' and '+C('HS35')+' '+M('2-3/8 in')+'</li><li>'+C('HS10')+' '+M('1 in')+' and '+C('HS12')+' '+M('1-9/16 in')+'</li></ul></div>'+
+ '<div class="card"><h3>Already used up</h3><table><tr><th>Cup</th><th>Size</th><th>Was for</th></tr><tr><td>'+C('HS11')+'</td><td>1-3/8 in</td><td>Door</td></tr><tr><td>'+C('HS410')+'</td><td>4-3/4 in</td><td>Shell</td></tr></table></div>';
+ return h}
+
+function parts(){var h='<div class="sec">Parts still to fit</div><div class="card"><table><tr><th>No.</th><th>Part</th><th class="r">Qty</th></tr>';
+ PARTS.forEach(function(p){h+='<tr><td>'+P(p[0])+'</td><td>'+p[1]+(p[2]?'<br>'+M(p[2]):'')+'</td><td class="r">'+p[3]+'</td></tr>'});
+ h+='</table></div><div class="card"><h3>Leave in the box</h3><ul class="lines"><li>'+P('25.a')+' '+P('25.b')+' Stove guard. Waits for the stove.</li><li>'+P('28')+' '+P('29')+' Shingles and ridge strips. Not used: the roof is steel.</li></ul></div><div class="sec">Booklet parts lists</div>';
+ [['parts1','Parts list 1'],['parts1-row1-left','List 1, top left'],['parts1-row1-right','List 1, top right'],['parts1-row2-left','List 1, bottom left'],['parts1-row2-right','List 1, bottom right'],['parts2','Parts list 2'],['parts2-row1-left','List 2, top left'],['parts2-row1-right','List 2, top right'],['parts2-row2-left','List 2, middle left'],['parts2-row2-right','List 2, middle right'],['parts2-row3-left','List 2, bottom left'],['parts2-row3-right','List 2, bottom right: screws']].forEach(function(p){
+  h+='<button class="pic" data-img="./img/'+p[0]+'.jpg"><span class="zoom">TAP TO ENLARGE</span><img src="./img/'+p[0]+'.jpg" alt="'+p[1]+'" loading="lazy"><span class="cap">'+p[1]+'</span></button>'});
+ return h}
+
+function calc(){var g=parseFloat(S.girth),c=S.cov,n=g>0?Math.ceil(g/c):(c>=35?5:6),tape=(n-1)*8,rolls=Math.ceil(tape/25);return {g:g,n:n,tape:tape,rolls:rolls,spare:g>0?Math.round((n*c-g)*10)/10:null}}
+function buy(){var r=calc(),h='<div class="sec">Steel for the roof</div><div class="card calc"><h3>1. Measure the roof</h3><label for="g">Tape over the top, rail to rail. Inches.</label><input id="g" type="number" inputmode="decimal" placeholder="inches" value="'+(S.girth||'')+'">'+
+ '<h3 style="margin-top:16px">2. Sheet coverage width</h3><div class="seg">'+[36,35,32].map(function(v){return '<button data-cov="'+v+'" class="'+(S.cov==v?'on':'')+'">'+v+' in</button>'}).join('')+'</div><div class="res" id="res">'+resHTML(r)+'</div></div>';
+ h+='<div class="sec">Shopping list</div><div class="card">';
+ BUY.forEach(function(b){var t=b[1],s=b[2];if(s=='SHEETS'){t=r.n+' ribbed steel roofing sheets, 8 ft long';s='Coverage '+S.cov+' in. 29 gauge is fine. Any colour. Longer sheets need cutting.'}if(s=='TAPE'){t='Butyl lap tape: '+r.rolls+' rolls';s='Needs '+r.tape+' ft. Rolls are about 25 ft.'}
+  h+='<button class="tick'+(S.buy[b[0]]?' on':'')+'" data-buy="'+b[0]+'"><span class="box">'+(S.buy[b[0]]?CHECK:'')+'</span><span class="tx">'+t+'<small>'+s+'</small></span></button>'});
+ h+='</div><div class="sec">Say this on the phone</div><div class="say">Do you have ribbed steel roofing panels, 8 feet long, in stock today? How many? What is the coverage width?</div>';
+ h+='<div class="sec">Stores</div><div class="card">';
+ SHOPS.forEach(function(s){h+='<div class="shop"><div class="nm">'+s.n+'</div><div class="h">'+s.h+'</div><a class="call" href="tel:+1'+s.tel+'">CALL '+s.show+'</a></div>'});
+ h+='</div><div class="card"><h3>Closed days</h3><ul class="lines"><li>Fri 25 Dec: everything closed.</li><li>Sat 26 Dec: big stores usually open. Call first.</li></ul></div>';
+ return h}
+function resHTML(r){var odd=r.n%2==1;return '<div class="t">Buy</div><div class="n">'+r.n+' sheets</div><p>'+(r.g>0?'Covers '+r.g+' in with '+r.spare+' in to spare.':'Not measured yet: this is the count from the kit drawings.')+'</p><p>Lap tape: '+r.tape+' ft, so '+r.rolls+' rolls.</p>'+(odd?'':'<p style="color:#FFE169">Even number: no sheet sits centred on top. Ask before buying.</p>')}
+
+/* ---------- router and events ---------- */
+var wl=null;
+function wake(on){try{if(on&&S.lock&&navigator.wakeLock&&document.visibilityState=='visible'){navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){})}else if(wl){wl.release();wl=null}}catch(e){}}
+function render(keep){var h=location.hash||'#/',y=window.scrollY,inJob=h.indexOf('#/job/')==0;
+ app.innerHTML=inJob?job(h.slice(6)):h=='#/screws'?screws():h=='#/parts'?parts():h=='#/buy'?buy():home();
+ chrome();if(keep)window.scrollTo(0,y);else{window.scrollTo(0,0);app.style.animation='none';app.offsetHeight;app.style.animation=''}wake(inJob)}
+window.addEventListener('hashchange',function(){render(false)});
+document.addEventListener('visibilitychange',function(){wake((location.hash||'').indexOf('#/job/')==0)});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go],[data-step],[data-done],[data-img],[data-lock],[data-cov],[data-buy]');if(!t)return;var id=(location.hash||'').slice(6);
+ if(t.hasAttribute('data-go')){var g=t.getAttribute('data-go');if(location.hash==g||(g=='#/'&&!location.hash))render(false);else location.hash=g}
+ else if(t.hasAttribute('data-step')){var n=+t.getAttribute('data-step'),st=S.steps[id]||(S.steps[id]=[]);st[n]=!st[n];save();buzz();render(true)}
+ else if(t.hasAttribute('data-done')){var on=t.getAttribute('data-done')=='1';S.done[id]=on;if(on){var j=JOBS.filter(function(x){return x.id==id})[0];S.steps[id]=j.steps.map(function(){return true})}save();buzz();if(on){var nx=nextJob();location.hash=nx>=0?'#/job/'+JOBS[nx].id:'#/'}else render(true)}
+ else if(t.hasAttribute('data-img')){document.getElementById('ovimg').src=t.getAttribute('data-img');document.getElementById('ovsc').className='sc';document.getElementById('ovz').textContent='Bigger';document.getElementById('ov').className='ov show'}
+ else if(t.hasAttribute('data-lock')){S.lock=!S.lock;save();render(true)}
+ else if(t.hasAttribute('data-cov')){S.cov=+t.getAttribute('data-cov');save();render(true)}
+ else if(t.hasAttribute('data-buy')){var b=t.getAttribute('data-buy');S.buy[b]=!S.buy[b];save();buzz();render(true)}});
+document.addEventListener('input',function(e){if(e.target.id=='g'){S.girth=e.target.value;save();document.getElementById('res').innerHTML=resHTML(calc())}});
+document.addEventListener('change',function(e){if(e.target.id=='g')render(true)});
+document.getElementById('ovx').onclick=function(){document.getElementById('ov').className='ov'};
+function zoomT(){var sc=document.getElementById('ovsc'),z=sc.className.indexOf('z')<0;sc.className=z?'sc z':'sc';document.getElementById('ovz').textContent=z?'Smaller':'Bigger';if(z){sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2}}
+document.getElementById('ovz').onclick=zoomT;document.getElementById('ovimg').onclick=zoomT;
+render(false);
+if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('./sw.js').catch(function(){});
+</script>
+</body>
+</html>
