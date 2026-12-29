@@ -40,6 +40,7 @@ h1,h2,h3{font-family:var(--disp);text-transform:uppercase;letter-spacing:.02em;m
 .guide-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
 .guide-link{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 12px;border:2px solid var(--ink);color:var(--ink);background:var(--card);font-size:16px;font-weight:700;text-decoration:none}
 .guide-link.primary{grid-column:1/-1;padding:14px;min-height:64px;background:var(--mark);font-size:24px}
+.guide-link.priority{grid-column:1/-1;background:var(--mark)}
 .guide-link.highlight{background:var(--mark);margin-bottom:14px}
 .guide-link span{font-size:23px;line-height:1}
 .guide-link:focus-visible{outline:3px solid var(--green);outline-offset:2px}
@@ -95,6 +96,7 @@ h1,h2,h3{font-family:var(--disp);text-transform:uppercase;letter-spacing:.02em;m
 .pic .cap{display:block;border-top:2.5px solid var(--ink);padding:9px 12px 8px;font-weight:700;font-size:17px;background:var(--card)}
 .pic .zoom{position:absolute;right:0;top:0;background:var(--ink);color:#fff;font:700 15px/1 var(--disp);letter-spacing:.1em;padding:7px 8px 4px}
 .get .rowp{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1.5px solid rgba(21,20,15,.16);font-weight:600}
+.get .rowp .m{white-space:normal}
 .get .rowp:first-of-type{border-top:0}
 .get .rowp .q{margin-left:auto;font:700 22px/1 var(--disp);white-space:nowrap;padding-left:8px}
 .get .rowp .d{display:block;font-weight:500;color:var(--soft);font-size:16.5px}
@@ -208,173 +210,173 @@ main{animation:in .16s ease-out}
 <nav class="tabs" id="tabs">
 <button data-go="#/">Jobs</button><button data-go="#/screws">Screws</button><button data-go="#/parts">Parts</button><button data-go="#/buy">Buy</button>
 </nav>
-<div class="ov" id="ov"><div class="sc" id="ovsc"><img id="ovimg" alt=""></div><div class="bar"><button id="ovz">Bigger</button><button id="ovx">Close</button></div></div>
+<div class="ov" id="ov"><div class="sc" id="ovsc"><img id="ovimg" alt=""></div><div class="bar"><button id="ovz">Zoom in</button><button id="ovx">Close</button></div></div>
 
 <script>
 /* ---------- content ---------- */
 var P=function(n){return '<span class="p">'+n+'</span>'},C=function(n){return '<span class="c">'+n+'</span>'},M=function(n){return '<span class="m">'+n+'</span>'};
 
 var SCREWS={
- NF:{cup:'NF',what:'Felt nail',inch:'5/8 in',len:.59,d:2.8,kind:'nail',look:'Short nail, wide flat head.',have:'1 kg bag'},
- HS10:{cup:'HS10',what:'Screw',inch:'1 in',len:.98,d:3.5,look:'Thin. The shortest screw.',have:'9 in kit'},
- HS12:{cup:'HS12',what:'Screw',inch:'1-9/16 in',len:1.57,d:3.5,look:'Thin.',have:'20 in kit'},
- HS34:{cup:'HS34',what:'Screw',inch:'2 in',len:1.97,d:4.5,look:'Thick.',have:'16 in kit'},
- HS35:{cup:'HS35',what:'Screw',inch:'2-3/8 in',len:2.36,d:4.5,look:'Thick. The big pile.',have:'230 in kit'},
- HS36:{cup:'HS36',what:'Screw',inch:'2-3/4 in',len:2.76,d:4.5,look:'Thick. 3/8 in longer than HS35.',have:'42 in kit'},
- ROOF:{cup:'ROOF',what:'Roofing screw',inch:'1 in',len:1,d:4.8,kind:'hex',look:'Hex head with a rubber washer.',have:'bag of 250'},
- D25:{cup:'DECK',what:'Deck screw',inch:'2-1/2 in',len:2.5,d:4.2,look:'Coated deck screw. The shorter box.',have:'box'},
- D3:{cup:'DECK',what:'Deck screw',inch:'3 in',len:3,d:4.6,look:'Coated deck screw. The longer box.',have:'box'}
+ NF:{cup:'NF',what:'Felt nail',inch:'5/8 in',len:5/8,d:.110,kind:'nail',look:'Short nail, wide flat head.',have:'1 bag'},
+ HS10:{cup:'HS10',what:'Screw',inch:'1 in',len:1,d:.138,look:'Thin shank.',have:'9 per kit'},
+ HS12:{cup:'HS12',what:'Screw',inch:'1-9/16 in',len:1+9/16,d:.138,look:'Thin shank.',have:'20 per kit'},
+ HS34:{cup:'HS34',what:'Screw',inch:'2 in',len:2,d:.177,look:'Thick shank.',have:'16 per kit'},
+ HS35:{cup:'HS35',what:'Screw',inch:'2-3/8 in',len:2+3/8,d:.177,look:'Thick shank.',have:'230 per kit'},
+ HS36:{cup:'HS36',what:'Screw',inch:'2-3/4 in',len:2+3/4,d:.177,look:'Thick shank. 3/8 in longer than HS35.',have:'42 per kit'},
+ ROOF:{cup:'ROOF',what:'Roofing screw',inch:'1 in',len:1,d:.189,kind:'hex',look:'Hex head with a rubber washer.',have:'bag of 250'},
+ D25:{cup:'DECK',what:'Deck screw',inch:'2-1/2 in',len:2.5,d:.165,look:'Coated. Use for deck boards.',have:'box'},
+ D3:{cup:'DECK',what:'Deck screw',inch:'3 in',len:3,d:.181,look:'Coated. Use for framing.',have:'box'}
 };
 var USE={NF:'Roof felt',HS10:'Kit inventory',HS12:'Kit inventory',HS34:'Benches',HS35:'Trim',HS36:'Bench supports (16 screws), benches (18 screws)',ROOF:'Roofing inventory',D25:'Deck boards (84 screws)',D3:'Beams (8 screws), joists and rims (98 screws)'};
 
 var JOBS=[
-{id:'vac',t:'Vacuum the floor',when:'in',s:'A clean floor before the benches go in.',
- tools:['Shop vac, from inside the house','Extension cord'],
- stop:['Knock your boots clean every time you step in.'],
- steps:['Bring the shop vac and the cord out from the house.',
-  'Vacuum the whole sauna floor.<small>Run the nozzle along every gap between the boards.</small>',
-  'Vacuum the ledge: the floor outside the door.'],
- done:'No grit under your boots.'},
+{id:'vac',t:'Vacuum the floor',when:'in',s:'Clean the floor and entry ledge before installing the benches.',
+ tools:['Shop vacuum','Extension cord'],
+ stop:['Clean boots before entering.'],
+ steps:['Set up the shop vacuum and extension cord.',
+  'Vacuum the floor and the gaps between the boards.',
+  'Vacuum the entry ledge.'],
+ done:'Floor and ledge free of debris.'},
 
-{id:'vents',t:'Vents',when:'in',s:'Check the field guide before making any rear-wall openings.',guide:5},
+{id:'vents',t:'Vents',when:'in',s:'The prototype has no precut vent openings. Confirm the vent locations before cutting.',guide:19,guideLabel:'Vent locations',relatedGuide:5,relatedLabel:'Vent cutting'},
 
-{id:'sup',t:'Bench supports',when:'in',s:'Three supports along each side wall and six wall blocks. They carry the benches.',
- pics:[{src:'supports-16-17',cap:'Looking at the back wall. 17.a is on the left, 17.b on the right.'},{src:'supports-blocks',cap:'Wall blocks 18: three on each side wall, 2 screws each.'},{src:'supports-1870',cap:'One side wall: three supports, a wall block at the top of each.'},{src:'supports-fix',cap:'The feet of 17.a and 17.b, screwed to the floor.'}],
+{id:'sup',t:'Bench supports',when:'in',s:'Install three supports and three wall blocks per side.',
+ pics:[{src:'supports-16-17',cap:'Facing the back wall, 17.a is left and 17.b is right.'},{src:'supports-blocks',cap:'Install three blocks (18) per side with two screws per block.'},{src:'supports-1870',cap:'Manufacturer drawing for part placement. Use the inch instructions below.'},{src:'supports-fix',cap:'Fastening points at the base of 17.a and 17.b.'}],
  parts:[{n:'16',d:'End support',q:'x4'},{n:'17.a',d:'Middle support, left',q:'x1'},{n:'17.b',d:'Middle support, right',q:'x1'},{n:'18',d:'Wall block, '+M('6-1/4 x 1-3/4 x 1-3/4 in'),q:'x6'}],
  screws:[{id:'HS36',q:'16',note:'12 for the wall blocks, 4 for the feet of 17.a and 17.b'}],
- tools:['Drill with a screw bit','5/32 in drill bit (4 mm) for pilot holes','Level','Pencil','Tape measure','Wide benches 19.a and 19.b, to set the supports'],
+ tools:['Drill with a screw bit','5/32 in drill bit for pilot holes','Level','Pencil','Tape measure','Wide benches 19.a and 19.b, to set the supports'],
  steps:['Start on the left wall. Stand three supports along it: '+P('16')+' at the back, '+P('17.a')+' in the middle, '+P('16')+' at the front.<small>Left and right are as you face the back wall.</small>',
   'Lay wide bench '+P('19.a')+' on top of the three supports.',
-  'Slide the supports until the bench sits flat, with a support near each end.<small>Ignore the 1870 in the picture.</small>',
-  'Set the level on the bench, along it and across it.<small>Not level: move a support until it is.</small>',
-  'Pencil the wall at the top of each support.',
+  'Position the supports so the bench sits flat with one support near each end.',
+  'Adjust the supports until the bench is level in both directions.',
+  'Mark the top of each support on the wall.',
   'Lift the bench off.',
   'Screw a wall block '+P('18')+' to the wall at each pencil mark, as the picture shows: pilot hole through the wall block, then 2 screws '+C('HS36')+'.',
   'Screw the feet of '+P('17.a')+' to the floor: 2 screws '+C('HS36')+'.',
   'Do the right wall the same way: supports '+P('16')+', '+P('17.b')+', '+P('16')+' and wide bench '+P('19.b')+'.',
-  'Check: measure from the floor up to the top of a support on the left wall and on the right wall. Same number.<small>Different: move the wall blocks on one wall.</small>'],
- done:'Six wall blocks on. Every support solid. Left and right the same height.'},
+  'Measure each side from the floor to the support tops. Adjust the wall blocks to match heights.'],
+ done:'Six wall blocks installed. Supports secure and level across both sides.'},
 
 {id:'bench',t:'Benches',when:'in',s:'On each side wall: a wide bench on top, a narrow bench below, two bench strips and a backrest.',
- pics:[{src:'benches-main',cap:'Looking at the back wall. 21: one backrest on each side wall. 22: two bench strips on each side, one above the other.'},{src:'benches-screws',cap:'The screws for this job, as the kit booklet draws them: 2 x 6 of HS34, 2 x 6 of HS36, 1 x 6 of HS36.'}],
+ pics:[{src:'benches-main',cap:'Looking at the back wall. 21: one backrest on each side wall. 22: two bench strips on each side, one above the other.'},{src:'benches-screws',cap:'Manufacturer fastener locations. Use 12 HS34 and 18 HS36.'}],
  parts:[{n:'19.a',d:'Wide bench, left. '+M('67 x 22 x 5 in'),q:'x1'},{n:'19.b',d:'Wide bench, right. '+M('67 x 22 x 5 in'),q:'x1'},{n:'20.a',d:'Narrow bench, left. '+M('67 x 9-1/2 x 5 in'),q:'x1'},{n:'20.b',d:'Narrow bench, right. '+M('67 x 9-1/2 x 5 in'),q:'x1'},{n:'21',d:'Backrest: two boards joined by three short battens. '+M('67 x 10-5/8 in'),q:'x2'},{n:'22',d:'Bench strip: one plain board. '+M('67 x 3-1/2 in'),q:'x4'}],
  screws:[{id:'HS34',q:'12'},{id:'HS36',q:'18'}],
- tools:['Drill with a screw bit','5/32 in drill bit (4 mm) for pilot holes'],
+ tools:['Drill with a screw bit','5/32 in drill bit for pilot holes'],
  steps:['Lay wide bench '+P('19.a')+' on the left supports and '+P('19.b')+' on the right supports.',
   'Fit narrow bench '+P('20.a')+' below the wide bench on the left, and '+P('20.b')+' on the right.<small>Top of the narrow bench: about '+M('17-3/4 in')+' above the floor. Top of the wide bench: about '+M('33-1/2 in')+'.</small>',
-  'Fit two bench strips '+P('22')+' on each side, one above the other, between the wide bench and the narrow bench.<small>Bench strips are four loose plain boards. They are not joined like a backrest. The kit has two backrests only.</small>',
+  'Fit two bench strips '+P('22')+' on each side, one above the other, between the wide bench and the narrow bench.',
   'Fit a backrest '+P('21')+' on each side wall, above the wide bench.',
-  'Screw every part on where the picture shows: 12 screws '+C('HS34')+', 18 screws '+C('HS36')+'.<small>Drill a pilot hole for every screw. A bench onto a support: the long screw '+C('HS36')+'. A bench strip: the short screw '+C('HS34')+'.</small>'],
- done:'Sit on every bench. Nothing rocks.'},
+  'Fasten at the points shown in the manufacturer drawing using 12 screws '+C('HS34')+' and 18 screws '+C('HS36')+'.<small>Drill pilot holes. Bench to support '+C('HS36')+'. Bench strip '+C('HS34')+'.</small>'],
+ done:'Bench assemblies secure with no rocking.'},
 
 {id:'grid',t:'Floor grids and heater area',when:'in',s:'Keep the wood stove off the electric-heater panels. See the field guide for the stove area.',guide:9},
 
-{id:'felt',t:'Roof felt',when:'out',s:'The roof felt, nailed down along every overlap and every edge.',
+{id:'felt',t:'Roof felt',when:'out',s:'Fasten the felt at seams and edges.',
  pics:[{svg:'felt',cap:'The roof from above. Dots are nails, one every 6 in. Rails: the two timbers along the low edges of the roof.'},{src:'felt-manual',cap:'Three felt strips across the roof.'}],
  parts:[{n:'27',d:'Felt strip, on the roof',q:'x3'}],
  screws:[{id:'NF',q:'about 150'}],
  tools:['Hammer','Step ladder','Tape measure'],
- stop:['Frost or snow on the roof: stay off it. Work from the ladder.','Cold felt cracks. Do not fold it.','Two steel bands run under the felt: '+M('14-1/2 in')+' from the front end of the roof boards and '+M('2-3/4 in')+' from the back end. No nails there.'],
- steps:['Tarp on the roof: fold it back.',
-  'Check: each felt strip overlaps the next by '+M('4 in')+' or more, and reaches both rails.<small>Less than that: stop and ask.</small>',
-  'Roofing sealant on site: run one line inside each overlap and press the felt down.<small>None on site: go to the next step. Not the kit silicone '+P('G')+': it is for the wall ends.</small>',
+ stop:['Keep off the roof when it is frosty or snow-covered.','Handle cold felt flat to avoid cracking.','Two steel bands run under the felt: '+M('14-1/2 in')+' from the front end of the roof boards and '+M('2-3/4 in')+' from the back end. No nails there.'],
+ steps:['Fold the tarp back.',
+  'Verify each felt strip overlaps the next by '+M('4 in')+' or more and reaches both rails. Stop if either check fails.',
+  'If roofing sealant is available, apply a bead inside each overlap and press down the felt.<small>Reserve kit silicone '+P('G')+' for the wall ends.</small>',
   'Nail both overlaps, from one rail over the top to the other rail.<small>One nail every '+M('6 in')+', through both layers.</small>',
   'Nail the front edge and the back edge the same way.<small>Keep the nails '+M('1 in')+' in from the edge.</small>',
   'Nail the ends of the felt strips along both rails, one nail every '+M('6 in')+'.<small>Skip the two steel bands.</small>',
-  'Pull the tarp back over the roof and tie it down.<small>It stays on until the steel sheets go on.</small>'],
- done:'Pull any edge of the felt by hand. Nothing lifts.'},
+  'Secure the tarp over the roof until steel installation.'],
+ done:'Felt edges and laps secure.'},
 
-{id:'meas',t:'Measure',when:'out',s:'Landing measurements and a slab count. The step uses a separate finished-drop check.',
+{id:'meas',t:'Measure',when:'porch',s:'Record landing dimensions and count the slabs.',
  pics:[{svg:'check',cap:'A: along a skid, from the floor edge to the end of the skid. B: from the top of the ledge down to the top of a footing. The floor edge is the front edge of the ledge.'},{svg:'spots',cap:'From above. Circles 1 to 4 mark where to measure down to the ground. The dashed line outlines the landing.'}],form:true,
- tools:['The straightest 2x6 x 8 ft','Level','Tape measure','Pencil','One nail, to set the gap between deck boards'],
+ tools:['Straight 96 in 2x6','Level','Tape measure','Pencil','One nail for deck-board spacing'],
  steps:['Hold the level upright against the floor edge, above the middle skid.',
-  'Tape A: along the top of the middle skid, from the level to the end of the skid. Type it in.<small>Good: '+M('10-3/4 in')+' or less. More: stop and ask before any slab goes down.</small>',
-  'Tape B: beside a skid, from the top of the ledge straight down to the top of the footing. Type it in.<small>Good: '+M('10-1/4 in')+' or more. Less: stop and ask.</small>',
-  'Pencil the middle of the door onto the ledge. This mark is the door line.',
+  'Tape A: along the top of the middle skid, from the level to the end of the skid. Record the measurement.<small>Acceptable range: '+M('4 in')+' to '+M('10-3/4 in')+'. Stop if outside this range.</small>',
+  'Tape B: beside a skid, from the top of the ledge straight down to the top of the footing. Record the measurement.<small>Minimum '+M('10-1/4 in')+'. Stop if below the minimum.</small>',
+  'Mark the door centreline on the ledge.',
   'Lay the straight 2x6 flat on the ledge, one end out over the ground.',
-  'Set the level on the 2x6.<small>Not level: shim the 2x6 on the ledge until it is.</small>',
-  'At spots 1 to 4: tape from the underside of the 2x6 straight down to the ground. Type each one in.<small>Swing the 2x6 over each spot. Stone on the ground: tape to the top of the stone.</small>',
-  'Measure the thickness of one trim piece. Type it in.',
+  'Shim the 2x6 at the ledge until it is level.',
+  'At spots 1 to 4: tape from the underside of the 2x6 straight down to the ground. Record each measurement.<small>Swing the 2x6 over each spot. Stone on the ground: tape to the top of the stone.</small>',
+  'Measure the thickness of one trim piece. Record the measurement.',
   'Lay the six deck boards side by side, with the nail between each pair.',
-  'Measure across all six deck boards. Type it in.',
-  'Measure directly from the planned path start to the deck stairs. Type in the path length.',
-  'Count the patio slabs. Type it in.',
-  'Read the answers at the bottom. A line that says STOP: stop and ask.'],
- done:'Every box filled. No STOP in the answers.'},
+  'Measure across all six deck boards. Record the measurement.',
+  'Measure directly from the planned path start to the deck stairs. Record the path length.',
+  'Record the patio slab count.',
+  'Review the results. Resolve any STOP condition before proceeding.'],
+ done:'Measurements entered and STOP conditions resolved.'},
 
-{id:'cut',t:'Cut the boards',when:'out',s:'Seven joists and two blocks, cut to length.',
- pics:[{svg:'cut',cap:'Landing boards and their cuts.'}],
+{id:'cut',t:'Cut the boards',when:'porch',s:'Cut seven joists and two blocks.',
+ pics:[{svg:'cut',cap:'Landing cut layout.'}],
  tools:['Circular saw','Square','Tape measure and pencil','Marker','End-cut preservative and a brush'],
- stop:['Do not cut the four 2x6 x 8 ft or the six deck boards.'],
- info:function(){return '<p>For step cuts, <a class="guide-inline" href="./guide.html#p2">open the field guide</a>.</p>'},
+ stop:['Leave all four 96 in 2x6s and all six deck boards uncut.'],
+ info:function(){return '<p><a class="guide-inline" href="./step.html#p3">Step cut list</a></p>'},
  steps:function(o){var a=['Set up the saw in the garage.',
-   'Read the end tags on the four 2x6 x 8 ft. Tagged ground contact: write BEAM on it.',
-   o.six?'Cut seven joists at '+M(fmt(o.joist))+' from the three 2x6 x 10 ft: three, three and one.':'Joists: fill in the six deck boards in job '+N('meas')+' before cutting.',
+   'Check the tags on the four 96 in 2x6s. Mark ground-contact stock for the beams.',
+   o.six?'Cut seven joists at '+M(fmt(o.joist))+' from the three 120 in 2x6s. Cut three from each of the first two boards and one from the third.':'Joists: fill in the six deck boards in job '+N('meas')+' before cutting.',
    'Cut two blocks at '+M('15 in')+' from the two short offcuts.'];
-  a.push('Set aside the step stock for the field guide.','Brush preservative on every cut end.<small>In the garage. It needs 10 C to work.</small>');return a},
- done:'Seven joists and two blocks cut. Every cut end brushed.'},
+  a.push('Set aside the step stock.','Brush end-cut preservative on each cut surface in the garage. Apply at 50 °F or warmer, subject to the product label.');return a},
+ done:'Seven joists and two blocks cut and sealed at the ends.'},
 
-{id:'pads',t:'Landing slabs',when:'out',s:'Four slabs under the landing. Their tops level with the footing tops.',
+{id:'pads',t:'Landing slabs',when:'porch',s:'Set four landing slabs level with the footing tops.',
  pics:[{svg:'slabs',cap:'From above. Orange line: the floor edge. Brown: the three skids on their footings. Grey squares: slabs 1 to 4.'},{svg:'side',cap:'From the side. Slab tops level with the footing tops.'}],
  info:function(o){var n=['Slab 1, back left','Slab 2, back right','Slab 3, front left','Slab 4, front right'],h='';
   if(o.skid!=null&&o.skidBad)h+=aLine(o);
-  if(o.skid==null||o.spots.some(function(v){return v==null}))h+='<p>Job '+N('meas')+' has empty boxes. Fill in A, B and spots 1 to 4.</p>';
+  if(o.skid==null||o.spots.some(function(v){return v==null}))h+='<p>Job '+N('meas')+' requires A, B and measurements at spots 1 to 4.</p>';
   o.spots.forEach(function(v,i){if(v!=null)h+='<p>'+n[i]+': '+padLine(v)+'</p>'});return h},
  parts:[{n:'SLAB',d:'Patio slab, '+M('15-3/4 in')+' square',q:'x4'},{n:'STONE',d:'3/4 in stone',q:''},{n:'FABRIC',d:'Landscape fabric',q:''}],
  tools:['Shovel, rake and tamper','The straight 2x6','Level','Tape measure and pencil','Plywood sheet, to kneel on'],
- stop:function(o){return ['Front trim on: stand the 2x6 against the trim. '+(o.t==null?'Take the trim thickness off 12 in and 28-1/2 in.':'Mark at '+fmt(12-o.t)+' and '+fmt(28.5-o.t)+' out from the 2x6.')]},
+ stop:function(o){return ['Front trim on: stand the 2x6 against the trim. '+(o.t==null?'Subtract the trim thickness from 12 in and 28-1/2 in.':'Mark at '+fmt(12-o.t)+' and '+fmt(28.5-o.t)+' out from the 2x6.')]},
  steps:['Stand the straight 2x6 on edge on the three skids, tight against the floor edge.<small>Measure out from the face that touches the floor edge.</small>',
   'Pencil the door line onto the 2x6.',
   'Mark the ground at the middle of each slab: '+M('42-1/2 in')+' left and right of the door line, '+M('12 in')+' and '+M('28-1/2 in')+' out from the floor edge.',
-  'Bare ground at a spot: scrape to firm ground and lay fabric.<small>Frozen ground: skip the scraping. Stone there: rake it flat.</small>',
-  'Spread stone on each spot to the depth in NUMBERS FOR THIS JOB, above. Tamp it flat.<small>The numbers say dig down: dig first, then spread a thin layer of stone.</small>',
+  'Where soil is exposed, scrape to firm ground and lay fabric. Leave frozen soil undisturbed and rake existing stone level.',
+  'Place and compact stone to the depth shown in Measurement results. Where excavation is indicated, excavate first and add a thin stone layer.',
   'Set a slab on each spot, centred on its mark.',
-  'Check: slabs 1 and 2 do not touch a footing.<small>Touching: slide that slab away from the door line until it clears. Slide the front slab on that side the same distance.</small>',
-  'Level each slab both ways.',
-  'Slabs 1 and 2: lay the level from the footing beside the slab onto the slab. Same height.<small>High or low: take out or add stone.</small>',
-  'Slabs 3 and 4: lay the straight 2x6 and the level from the back slab onto the front slab. Same height.<small>High or low: take out or add stone.</small>',
-  'Check: stand on each slab. None rocks.'],
- done:'Four slabs level with the footing tops. None rocks.'},
+  'Keep slabs 1 and 2 clear of the footings. Shift any slab that touches a footing outward. Shift its matching front slab by the same distance.',
+  'Level each slab in both directions.',
+  'Adjust the stone under slabs 1 and 2 until their tops match the adjacent footings.',
+  'Use the straight 2x6 and a level to match each front slab to its rear slab. Adjust the stone as needed.',
+  'Stand on each slab to check for rocking.'],
+ done:'All four slabs stable and level with the footing tops.'},
 
-{id:'beams',t:'Beams',when:'out',s:'Two beams on edge across the slabs, joined by two blocks.',
+{id:'beams',t:'Beams',when:'porch',s:'Two beams on edge across the slabs, joined by two blocks.',
  pics:[{svg:'beams',cap:'From above. The two long bars are the beams. Blue: the blocks, one over each pair of slabs.'},{svg:'side',cap:'From the side. The back beam sits clear of the skid ends.'}],
- parts:[{n:'2x6',d:'Beam, 8 ft. Boards marked BEAM first.',q:'x2'},{n:'2x6',d:'Block, '+M('15 in'),q:'x2'}],
+ parts:[{n:'2x6',d:'Beam, 96 in. Use stock marked BEAM first.',q:'x2'},{n:'2x6',d:'Block, '+M('15 in'),q:'x2'}],
  screws:[{id:'D3',q:'8'}],
  tools:['Drill with a screw bit','Level','Tape measure'],
- stop:function(o){return ['Front trim on: measure from the face of the trim. '+(o.t==null?'Take the trim thickness off 11-1/4 in and 28-1/2 in.':'Back beam face '+fmt(11.25-o.t)+', middle of the front beam '+fmt(28.5-o.t)+'.')]},
+ stop:function(o){return ['Front trim on: measure from the face of the trim. '+(o.t==null?'Subtract the trim thickness from 11-1/4 in and 28-1/2 in.':'Back beam face '+fmt(11.25-o.t)+', middle of the front beam '+fmt(28.5-o.t)+'.')]},
  steps:['Stand the back beam on edge across slabs 1 and 2. Its face toward the sauna is '+M('11-1/4 in')+' out from the floor edge.',
   'Stand the front beam on edge across slabs 3 and 4.',
   'Centre both beams on the door line: '+M('48 in')+' each side.',
   'Fit a block between the beams over each pair of slabs.',
-  'Screw each block in: 2 screws through each beam into each end of the block.',
-  'Check: the middle of the front beam is '+M('28-1/2 in')+' out from the floor edge.<small>Off: reset the back beam to 11-1/4 in.</small>',
-  'Check: the back beam does not touch the skid ends.<small>Touching: stop and ask.</small>',
-  'Check: lay the level from a skid top onto the back beam, then from beam to beam. All level.<small>High or low: take out or add stone under a slab.</small>',
-  'Check: measure corner to corner both ways. The two numbers match.<small>Different: push one end of the front beam sideways until they match.</small>',
-  'Check: press down on each end of each beam. Nothing rocks.<small>The back beam touching the top of a footing is fine.</small>'],
- done:'Beam tops level with the skid tops. Square. Nothing rocks.'},
+  'Fasten through each beam into the block with two screws per end.',
+  'Verify the front beam centre is '+M('28-1/2 in')+' out from the floor edge.<small>If the dimension differs, reset the back beam to 11-1/4 in.</small>',
+  'Verify the back beam clears the skid ends. Stop if they touch.',
+  'Check level from the skid tops to the back beam and between beams. Adjust stone under the slabs as needed.',
+  'Measure both diagonals. Shift one end of the front beam sideways until the diagonals match.',
+  'Press down on both ends of each beam to check for rocking. The back beam may touch the top of a footing.'],
+ done:'Beams square and stable, with tops level with the skid tops.'},
 
-{id:'trim',t:'Seal and trim',when:'out',s:'The wall ends sealed with silicone. Then a ring of trim on the front end of the sauna and on the back end.',
+{id:'trim',t:'Seal and trim',when:'out',s:'Seal the wall ends and fit the front and rear trim.',
  pics:[{src:'trim-front',cap:'Front: trim pieces 30.1 to 30.6. The arrows show the order.'},{src:'trim-back',cap:'Back: trim pieces 30.7 to 30.12. The arrows show the order.'},{src:'trim-detail',cap:'Each trim piece: the same overhang inside and outside.'}],
  parts:[{n:'G',d:'Silicone sealant, one tube',q:'x1'},{n:'30.1 to 30.12',d:'Trim piece. Two of each number.',q:'x24'}],
  screws:[{id:'HS35',q:'72',note:'3 in each trim piece'}],
- tools:['Caulking gun','Drill with a screw bit','5/32 in drill bit (4 mm) for pilot holes','Hand saw','Step ladder'],
- stop:function(o){return ['This job can be done any time before the joists and rims. The back rim goes '+M('1/2 in')+' in front of the trim.','Before the front trim goes on: tape A and B in job '+N('meas')+'. The trim covers the floor edge.']},
- steps:['Check: the wall ends are dry, front and back.<small>The wall ends are the cut ends of the wall boards, where the trim goes. Wet or frosty: wait.</small>',
+ tools:['Caulking gun','Drill with a screw bit','5/32 in drill bit for pilot holes','Hand saw','Step ladder'],
+ stop:function(o){return ['This job can be done any time before the joists and rims. The back rim goes '+M('1/2 in')+' in front of the trim.','Record A and B before fitting the front trim. See job '+N('meas')+'. The trim covers the floor edge.']},
+ steps:['Wait until the exposed board ends are dry and frost-free.',
   'Run silicone sealant '+P('G')+' along the wall ends: front and back, inside and outside. Fill every gap.',
   'Lay the trim pieces out by number: '+P('30.1')+' to '+P('30.6')+' for the front, '+P('30.7')+' to '+P('30.12')+' for the back.<small>Two of each number, one for each side.</small>',
   'Start at the front with '+P('30.1')+'. Hold it on the wall end, centred: the same overhang inside and outside.',
   'Drill 3 pilot holes through the trim piece.',
-  'Screw it on: 3 screws '+C('HS35')+'.',
+  'Fasten with three '+C('HS35')+'.',
   'Fit the next trim pieces the same way, in number order.',
   'Saw the last trim piece on each side to fit. Screw it on.',
-  'Do the back the same way, starting with '+P('30.7')+'.'],
- done:'Wall ends sealed. Both ends trimmed all the way round.'},
+  'Repeat at the rear, starting with '+P('30.7')+'.'],
+ done:'Wall ends sealed and trim installed at both ends.'},
 
-{id:'frame',t:'Joists and rims',when:'out',s:'Seven joists across the beams and a rim across each end. The back rim sits on the three skids.',
+{id:'frame',t:'Joists and rims',when:'porch',s:'Seven joists across the beams and a rim across each end. The back rim sits on the three skids.',
  pics:[{svg:'frame',cap:'From above. Orange dots: where the back rim sits on the three skids. GAP: back rim to floor edge, with the front trim in it.'},{svg:'side',cap:'From the side. The back rim sits on the skids. No screws into them.'}],
- info:function(o){return '<p>Back rim to the face of the front trim: <b>1/2 in</b></p>'+(o.gap==null?'':'<p>Back rim to the floor edge: <b>'+fmt(o.gap)+'</b></p>')+(o.six?'<p>Joist length: <b>'+fmt(o.joist)+'</b></p><p>Front rim, front face: <b>'+fmt(o.joist+3.5)+'</b> from the face of the front trim</p>':'<p>Job '+N('meas')+' has empty boxes. Fill in the six deck boards.</p>')},
- parts:[{n:'2x6',d:'Joist',q:'x7'},{n:'2x6',d:'Rim, 8 ft',q:'x2'}],
+ info:function(o){return '<p>Back rim to the face of the front trim: <b>1/2 in</b></p>'+(o.gap==null?'':'<p>Back rim to the floor edge: <b>'+fmt(o.gap)+'</b></p>')+(o.six?'<p>Joist length: <b>'+fmt(o.joist)+'</b></p><p>Front rim, front face: <b>'+fmt(o.joist+3.5)+'</b> from the face of the front trim</p>':'<p>Job '+N('meas')+' requires the total width of the six deck boards.</p>')},
+ parts:[{n:'2x6',d:'Joist',q:'x7'},{n:'2x6',d:'Rim, 96 in',q:'x2'}],
  screws:[{id:'D3',q:'98',note:'42 through the rims, 56 down into the beams'}],
  tools:['Drill with a screw bit','Level','Tape measure'],
  stop:['No screws into the skids or the sauna.','The front trim must be on first.'],
@@ -384,48 +386,48 @@ var JOBS=[
   'Screw the rims on: 3 screws through the rim into each joist end.',
   'Slide the joists and rims as one until the middle joist is on the door line and the back rim is '+M('1/2 in')+' from the face of the front trim.'+(o.gap==null?'':'<small>That is '+fmt(o.gap)+' from the floor edge.</small>'),
   'Check: the back rim sits on all three skids.<small>Gap under the rim: take stone out under slabs 1 and 2. Joists not touching the back beam: add stone under slabs 1 and 2. The landing tips if the rim does not sit.</small>',
-  'Check: measure corner to corner both ways. The two numbers match.<small>Different: push one corner sideways until they match.</small>',
+  'Measure both diagonals. Shift one corner sideways until the diagonals match.',
   o.six?'Check: the front face of the front rim is '+M(fmt(o.joist+3.5))+' out from the face of the front trim, within 1/4 in.'+(o.gap==null?'':'<small>That is '+fmt(o.gap+o.joist+3)+' from the floor edge.</small>'):'Fill in the six deck boards in job '+N('meas')+'. It gives the distance to check here.',
   'Screw each joist down into each beam: 4 screws at an angle, two from each side.']},
- done:'Joists and rims square and level. The back rim sits on three skids, screwed to none.'},
+ done:'Frame square and level. Back rim bearing on all three skids without fasteners into them.'},
 
-{id:'deck',t:'Deck boards',when:'out',s:'Six deck boards across the joists, on joist tape.',
+{id:'deck',t:'Deck boards',when:'porch',s:'Six deck boards across the joists, on joist tape.',
  pics:[{svg:'side',cap:'From the side. Six deck boards across the joists.'}],
- parts:[{n:'5/4',d:'Deck board, 8 ft',q:'x6'},{n:'TAPE',d:'Joist tape',q:'1 roll'}],
+ parts:[{n:'5/4',d:'Deck board, 96 in',q:'x6'},{n:'TAPE',d:'Joist tape',q:'1 roll'}],
  screws:[{id:'D25',q:'84'}],
  tools:['Drill with a screw bit','Stapler','One nail, to set the gap'],
  steps:function(o){return ['Warm the roll of joist tape indoors.',
-  'Stick joist tape along the top of every joist and both rims.<small>Staple it where it will not stick.</small>',
+  'Apply joist tape to the top of every joist and both rims. Staple any areas that lift.',
   'Lay the first deck board along the back rim, flush with the face toward the sauna.',
-  'Lay the other five, with the nail between boards to set the gap.',
+  'Lay the other five boards using the nail to set each gap.',
   'Screw every deck board down: 2 screws at every joist.',
   o.top==null?'Fill in B in job '+N('meas')+'. It gives the height to check here.':'Check: the landing top is '+M(topTxt(o))+'.<small>More than 1/4 in off: stop and ask.</small>',
   'Check: open the door all the way. It swings clear of the landing.<small>It rubs: stop and ask.</small>']},
  done:'Six deck boards down. The door swings clear.'},
 
-{id:'step',t:'Step',when:'out',s:'Measure the finished drop directly from the deck surface to the final path. The guide covers a 10–14 in drop with equal rises.',guide:2},
+{id:'step',t:'Step',when:'porch',s:'Measure the finished drop from the landing surface to the finished path.',guide:2,page:'step.html'},
 
-{id:'path',t:'Path slabs',when:'out',s:'A line of slabs from the step to the deck stairs.',
+{id:'path',t:'Path slabs',when:'porch',s:'Set the slabs between the step and the deck stairs.',
  pics:[{svg:'path',cap:'The slabs in a line, from the step to the deck stairs.'}],
  info:function(o){return '<p>'+pathLine(o)+'</p>'},
  parts:function(o){return [{n:'SLAB',d:'Patio slab, '+M('15-3/4 in')+' square',q:'x'+(o.k||o.n)},{n:'STONE',d:'3/4 in stone',q:''},{n:'FABRIC',d:'Landscape fabric',q:''}]},
  tools:['String and two stakes','Shovel, rake and tamper','Level','Broom','Plywood sheet, to kneel on'],
  steps:['Run a string from the middle of the step to the deck stairs.',
-  'Lay the slabs on the ground along the string, with the gap from NUMBERS FOR THIS JOB, above.',
-  'Check: the last slab reaches the deck stairs.<small>Short or long: make every gap a little bigger or smaller.</small>',
+  'Lay the slabs on the ground along the string, with the gap from MEASUREMENT RESULTS, above.',
+  'Adjust the gaps evenly so the last slab reaches the deck stairs.',
   'Lift the slabs to one side.',
-  'Bare rock in the path: sweep it. No digging and no fabric there.',
-  'Scrape the rest of the ground along the string, down to firm ground.<small>Stone there: rake it flat. Frozen ground: skip the scraping.</small>',
+  'Sweep exposed bedrock and leave it uncovered.',
+  'Scrape unfrozen soil to firm ground and rake existing stone level.',
   'Lay fabric along the path.',
   'Spread '+M('2 in')+' of stone on the fabric. Tamp it.<small>On bare rock: a thin layer of stone.</small>',
   'Set the slabs back along the string.',
-  'Level each slab side to side.<small>Along the path the slabs follow the ground.</small>',
-  'Check: step on a corner of each slab. None rocks.<small>A slab rocks on bare rock: slide it along the string until it sits, then even out the gaps.</small>'],
- done:'The slabs run from the step to the deck stairs. None rocks.'},
+  'Level each slab across the path. Follow the ground grade along the path.',
+  'Test each slab for rocking. On bedrock, shift an unstable slab along the path, then even out the gaps.'],
+ done:'Slabs stable from the step to the deck stairs.'},
 
 {id:'steel',t:'Steel roof',when:'last',s:'Pause steel installation and the roof cutout until the matched chimney support is confirmed.',guide:11},
 
-{id:'front',t:'Front grid',when:'last',s:'The front grid, on the ledge outside the door.',
+{id:'front',t:'Front grid',when:'last',s:'Fit the front grid on the entry ledge.',
  pics:[{src:'front-grid',cap:'Front grid 23.c on the ledge.'}],
  parts:[{n:'23.c',d:'Front grid. '+M('54-3/8 x 13-3/4 x 1-3/4 in'),q:'x1'}],
  steps:['Set front grid '+P('23.c')+' on the ledge, outside the door.','Check: open the door all the way. It swings clear of the front grid.<small>It rubs: stop and ask.</small>'],
@@ -458,7 +460,7 @@ function ruler(){var x0=40,s='<svg class="ruler" viewBox="0 0 350 38" role="img"
  for(var i=0;i<=24;i++){var x=x0+i*12.5,h=i%8==0?24:i%4==0?16:i%2==0?11:7;s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+h+'" stroke="#15140F" stroke-width="'+(i%8==0?2.2:1.4)+'"/>'}
  for(var j=0;j<=3;j++)s+='<text x="'+(x0+j*100)+'" y="37" text-anchor="middle" font-family="DIN Condensed,Avenir Next Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="15" fill="#15140F">'+j+(j==3?' in':'')+'</text>';
  return s+'</svg>'}
-function screw(o){var x0=40,y=19,L=o.len*100,d=o.d*100/25.4,s='<svg viewBox="0 0 350 38" role="img" aria-label="'+o.cup+' '+o.inch+'">',i;
+function screw(o){var x0=40,y=19,L=o.len*100,d=o.d*100,s='<svg viewBox="0 0 350 38" role="img" aria-label="'+o.cup+' '+o.inch+'">',i;
  for(i=0;i<=3;i++)s+='<line class="gl" x1="'+(x0+i*100)+'" y1="0" x2="'+(x0+i*100)+'" y2="38"/>';
  var ink='#15140F',tip=Math.min(10,L*.2),a,b;
  if(o.kind=='nail'){s+='<rect x="'+(x0-1)+'" y="'+(y-14)+'" width="5" height="28" fill="'+ink+'"/><rect x="'+(x0+4)+'" y="'+(y-d/2)+'" width="'+(L-4-tip)+'" height="'+d+'" fill="'+ink+'"/><path d="M'+(x0+L-tip)+' '+(y-d/2)+'L'+(x0+L)+' '+y+'L'+(x0+L-tip)+' '+(y+d/2)+'Z" fill="'+ink+'"/>'}
@@ -481,7 +483,7 @@ function feltSVG(){var s='<svg viewBox="0 0 360 344" role="img" aria-label="Felt
  for(x=62;x<=300;x+=17){dot(x,42);dot(x,306);dot(x,126);dot(x,218)}
  for(y=60;y<=292;y+=17.8){dot(56,y);dot(304,y)}
  s+='<text x="180" y="96" text-anchor="middle" '+f+' font-size="21">FELT STRIP 3</text><text x="180" y="180" text-anchor="middle" '+f+' font-size="21">FELT STRIP 2</text><text x="180" y="254" text-anchor="middle" '+f+' font-size="21">FELT STRIP 1</text>';
- [126,218].forEach(function(v){s+='<rect x="104" y="'+(v-11)+'" width="152" height="22" fill="#fff"/><text x="180" y="'+(v+7)+'" text-anchor="middle" '+f+' font-size="17" letter-spacing="1">OVERLAP: NAIL IT</text>'});
+ [126,218].forEach(function(v){s+='<rect x="104" y="'+(v-11)+'" width="152" height="22" fill="#fff"/><text x="180" y="'+(v+7)+'" text-anchor="middle" '+f+' font-size="17" letter-spacing="1">NAIL AT OVERLAP</text>'});
  s+='<rect x="92" y="261" width="176" height="22" fill="#fff"/><text x="180" y="279" text-anchor="middle" '+f+' font-size="17" letter-spacing="1" fill="#B03F00">STEEL BAND: NO NAILS</text>';
  return s+'</svg>'}
 
@@ -489,11 +491,10 @@ function feltSVG(){var s='<svg viewBox="0 0 360 344" role="img" aria-label="Felt
 var MF=[['0',0],['1/8',.125],['1/4',.25],['3/8',.375],['1/2',.5],['5/8',.625],['3/4',.75],['7/8',.875]];
 var MEAS0=[['skid','A','Skid past the floor edge','Along the top of the middle skid. Floor edge to the end of the skid.'],['H','B','Ledge top down to a footing','Beside a skid. Top of the ledge straight down to the top of the footing.']];
 var MEAS=[['p1','1','Spot 1: back left','12 in out, 42-1/2 in left of the door line'],['p2','2','Spot 2: back right','12 in out, 42-1/2 in right'],['p3','3','Spot 3: front left','28-1/2 in out, 42-1/2 in left'],['p4','4','Spot 4: front right','28-1/2 in out, 42-1/2 in right']];
-var MEAS2=[['trim','','Thickness of one trim piece','Any trim piece. Measure the thin way.'],['six','','Six deck boards, side by side','The nail between each pair. Measure across all six.'],['path','','Path length','Measure from the planned path start to the deck stairs. Enter inches.']];
+var MEAS2=[['trim','','Thickness of one trim piece','Measure across the narrowest dimension.'],['six','','Six deck boards, side by side','Space boards with the gap nail and measure the total width.'],['path','','Path length','Measure from the planned path start to the deck stairs. Enter inches.']];
 function N(id){for(var i=0;i<JOBS.length;i++)if(JOBS[i].id==id)return i+1;return ''}
 function mv(k){var m=S.m&&S.m[k];if(!m||m.i===''||m.i==null||isNaN(parseFloat(m.i)))return null;return parseFloat(m.i)+(+m.f||0)}
 function fmt(x){if(x==null||isNaN(x))return '?';x=Math.abs(x);var e=Math.round(x*8),w=Math.floor(e/8),r=e%8,fr='';if(r){var d=8;while(r%2==0){r/=2;d/=2}fr=r+'/'+d}return (w&&fr?w+'-'+fr:w?''+w:fr?fr:'0')+' in'}
-function fi(x){return fmt(x).replace(' in','')}
 function OUT(){var o={};
  o.H0=mv('H');o.H=o.H0==null?10.625:o.H0;o.top=o.H0==null?null:12-o.H0;o.hBad=o.H0!=null&&o.H0<10.25;
  o.skid=mv('skid');o.skidBad=o.skid!=null&&(o.skid>10.75||o.skid<4);
@@ -516,7 +517,7 @@ function pathLine(o){if(o.run==null)return 'Enter the measured path length in jo
  if(o.pgap<=4)return r+'<b>'+o.k+' slabs</b> with a gap of <b>'+fmt(o.pgap)+'</b> between each.'+sp;
  return r+'Too long for '+o.k+' slabs. Lay them edge to edge from the step. They stop <b>'+fmt(o.run-o.k*15.75)+'</b> short. Ask about more slabs.'}
 function bags(o){var b=0;if(o.run==null||o.spots.some(function(v){return v==null}))return null;o.spots.forEach(function(v){if(v>0)b+=Math.min(v,4)*.2393});b+=o.k*.48;return Math.ceil(b)}
-function mresHTML(o){var n=['Slab 1, back left','Slab 2, back right','Slab 3, front left','Slab 4, front right'],h='<b class="k">ANSWERS</b>',e=[],any=0;
+function mresHTML(o){var n=['Slab 1, back left','Slab 2, back right','Slab 3, front left','Slab 4, front right'],h='<b class="k">MEASUREMENT RESULTS</b>',e=[],any=0;
  function add(x){h+=x;any=1}
  if(o.skid==null)e.push('A');else add(aLine(o));
  if(o.H0==null)e.push('B');else add(bLine(o));
@@ -525,11 +526,11 @@ function mresHTML(o){var n=['Slab 1, back left','Slab 2, back right','Slab 3, fr
  if(o.six==null)e.push('deck boards');else add('<p>Joist length: <b>'+fmt(o.joist)+'</b></p>');
  if(o.run==null)e.push('path length');else add('<p>'+pathLine(o)+'</p>');
  if(bags(o)!=null)add('<p>Stone for the landing slabs and path: about <b>'+bags(o)+' bags</b></p>');
- if(!any)return h+'<p>Fill in the boxes. The answers show here.</p>';
- return h+(e.length?'<p>Still empty: '+e.join(', ')+'.</p>':'')}
+ if(!any)return h+'<p>Enter measurements to see results.</p>';
+ return h+(e.length?'<p>Missing measurements: '+e.join(', ')+'.</p>':'')}
 function fld(a){var k=a[0],m=(S.m&&S.m[k])||{i:'',f:0};
  return '<div class="fld">'+(a[1]?'<span class="no">'+a[1]+'</span>':'')+'<label for="m_'+k+'"><b>'+a[2]+'</b><small>'+a[3]+'</small></label><div class="io"><input id="m_'+k+'" data-m="'+k+'" type="number" inputmode="numeric" pattern="[0-9]*" placeholder="inches" value="'+(m.i===''||m.i==null?'':m.i)+'"><select data-mf="'+k+'" aria-label="fraction of an inch">'+MF.map(function(f){return '<option value="'+f[1]+'"'+(+m.f==f[1]?' selected':'')+'>+ '+f[0]+'</option>'}).join('')+'</select></div></div>'}
-function formHTML(){return '<div class="sec">A and B: on the sauna</div><div class="card">'+MEAS0.map(fld).join('')+'</div><div class="sec">Spots 1 to 4: down to the ground</div><div class="card"><p class="how">From the underside of the 2x6 down to the ground, or to the top of the stone. Left and right are as you stand outside, facing the door.</p>'+MEAS.map(fld).join('')+'</div><div class="sec">Trim, deck boards, path</div><div class="card">'+MEAS2.map(fld).join('')+'<div class="fld"><label for="slabs"><b>Patio slabs</b><small>Count the stack.</small></label><div class="io"><input id="slabs" type="number" inputmode="numeric" pattern="[0-9]*" value="'+(S.slabs||12)+'"></div></div></div><div class="res2" id="mres">'+mresHTML(OUT())+'</div><p><a class="guide-inline" href="./guide.html#p2">Field guide: measure the finished drop for the step</a></p>'}
+function formHTML(){return '<div class="sec">A and B: on the sauna</div><div class="card">'+MEAS0.map(fld).join('')+'</div><div class="sec">Spots 1 to 4: down to the ground</div><div class="card"><p class="how">From the underside of the 2x6 down to the ground, or to the top of the stone. Left and right are as you stand outside, facing the door.</p>'+MEAS.map(fld).join('')+'</div><div class="sec">Trim, deck boards, path</div><div class="card">'+MEAS2.map(fld).join('')+'<div class="fld"><label for="slabs"><b>Patio slabs</b><small>Enter the total slab count.</small></label><div class="io"><input id="slabs" type="number" inputmode="numeric" pattern="[0-9]*" value="'+(S.slabs||12)+'"></div></div></div><div class="res2" id="mres">'+mresHTML(OUT())+'</div><p><a class="guide-inline" href="./step.html#p2">Measure the finished drop for the step</a></p>'}
 
 var DF='font-family="DIN Condensed,Avenir Next Condensed,Arial Narrow,sans-serif" font-weight="700"';
 function planSVG(mode,o){var k=2.9,cx=180,y0=36,W='#E9C98F',ink='#15140F',or='#E4570B',s='<svg viewBox="0 0 360 '+(mode=='spots'?236:214)+'" role="img" aria-label="Landing from above"><rect width="360" height="240" fill="#fff"/>';
@@ -547,7 +548,7 @@ function planSVG(mode,o){var k=2.9,cx=180,y0=36,W='#E9C98F',ink='#15140F',or='#E
   var yb=Y(g+J+3)+16;s+='<line x1="'+X(-48)+'" y1="'+yb+'" x2="'+X(48)+'" y2="'+yb+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+X(-48)+'" y1="'+(yb-6)+'" x2="'+X(-48)+'" y2="'+(yb+6)+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+X(48)+'" y1="'+(yb-6)+'" x2="'+X(48)+'" y2="'+(yb+6)+'" stroke="'+or+'" stroke-width="2.5"/>'+T(cx,yb+19,'96 in',17);
   var ym=Y(g+J*.72);s+='<line x1="'+X(0)+'" y1="'+ym+'" x2="'+X(16)+'" y2="'+ym+'" stroke="'+or+'" stroke-width="2.5"/>'+T(X(8),ym-6,'16 in',15);
   var xr=X(48)+14;s+='<line x1="'+xr+'" y1="'+Y(g)+'" x2="'+xr+'" y2="'+Y(g+J+3)+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+(xr-6)+'" y1="'+Y(g)+'" x2="'+(xr+6)+'" y2="'+Y(g)+'" stroke="'+or+'" stroke-width="2.5"/><line x1="'+(xr-6)+'" y1="'+Y(g+J+3)+'" x2="'+(xr+6)+'" y2="'+Y(g+J+3)+'" stroke="'+or+'" stroke-width="2.5"/><text transform="translate('+(xr+15)+' '+Y(g+J/2+1.5)+') rotate(90)" text-anchor="middle" '+DF+' font-size="16">'+(o&&o.six?fmt(J+3):'')+'</text>';
-  s+=T(X(-39.6),Y(g+J*.45),'GAP',14)+T(X(-39.6),Y(g+J*.45)+16,o&&o.gap!=null?fi(g):'',15)+'<line x1="'+X(-39.6)+'" y1="'+(Y(g+J*.45)-14)+'" x2="'+X(-39.6)+'" y2="'+(Y(g)-1)+'" stroke="'+ink+'" stroke-width="1.3"/>';
+  s+=T(X(-39.6),Y(g+J*.45),'GAP',14)+T(X(-39.6),Y(g+J*.45)+16,o&&o.gap!=null?fmt(g):'',15)+'<line x1="'+X(-39.6)+'" y1="'+(Y(g+J*.45)-14)+'" x2="'+X(-39.6)+'" y2="'+(Y(g)-1)+'" stroke="'+ink+'" stroke-width="1.3"/>';
   return s+'</svg>'}
  if(mode=='spots')s+=R(-48,g,96,J+3,'none',ink,' stroke-dasharray="6 4"');
  P.forEach(function(p){s+=R(p[0]-7.875,p[1]-7.875,15.75,15.75,'#C9C6BC')});
@@ -595,11 +596,11 @@ function checkSVG(){var k=9,x0=206,Pt=176,H=10.625,ink='#15140F',or='#E4570B',s=
 function bar(total,segs){var k=320/120,s='<svg viewBox="0 0 340 30" role="img"><rect x="10" y="3" width="'+(total*k)+'" height="24" fill="#fff" stroke="#15140F" stroke-width="1.5" stroke-dasharray="4 3"/>',x=10;
  segs.forEach(function(g){var w=g[0]*k;s+='<rect x="'+x+'" y="3" width="'+w+'" height="24" fill="'+(g[2]||'#E9C98F')+'" stroke="#15140F" stroke-width="1.5"/>';if(w>36&&g[1])s+='<text x="'+(x+w/2)+'" y="21" text-anchor="middle" '+DF+' font-size="15">'+g[1]+'</text>';x+=w});return s+'</svg>'}
 function cutRow(name,q,d,total,segs){return '<div class="cut"><div class="l"><b>'+name+'</b><span class="q">'+q+'</span></div><div class="d">'+d+'</div>'+bar(total,segs)+'</div>'}
-function cutSVG(o){var J=o.joist,j=[J,o.six?fi(J):'JOIST'],blk=[15,'15','#BFD7EA'],u=[[96,'96 uncut']],h='<div class="cuts">';
- h+=cutRow('2x6 x 10 ft','x2','Each: three joists and one block.'+(o.six?'':' Joist length: fill in job '+N('meas')+' first.'),120,[j,j,j,blk]);
- h+=cutRow('2x6 x 10 ft','x1','One joist.',120,[j]);
- h+=cutRow('2x6 x 8 ft','x4','Uncut. Two beams and two rims.',96,u);
- h+=cutRow('5/4 deck board x 8 ft','x6','Uncut. The six deck boards.',96,u);
+function cutSVG(o){var J=o.joist,j=[J,o.six?fmt(J):'JOIST'],blk=[15,'15 in','#BFD7EA'],u=[[96,'96 in uncut']],h='<div class="cuts">';
+ h+=cutRow('2x6 x 120 in','x2','Each: three joists and one block.'+(o.six?'':' Joist length: fill in job '+N('meas')+' first.'),120,[j,j,j,blk]);
+ h+=cutRow('2x6 x 120 in','x1','One joist.',120,[j]);
+ h+=cutRow('2x6 x 96 in','x4','Uncut. Two beams and two rims.',96,u);
+ h+=cutRow('5/4 deck board x 96 in','x6','Uncut. The six deck boards.',96,u);
  return h+'</div>'}
 function pathSVG(o){var n=o.k||o.n,g=o.pgap&&o.pgap<=4?o.pgap:0,tot=n*15.75+(n-1)*g,k=Math.min(2.1,236/tot),x=66,z=15.75*k,s='<svg viewBox="0 0 360 92" role="img" aria-label="Path slabs"><rect width="360" height="92" fill="#fff"/>';
  s+='<rect x="8" y="14" width="50" height="'+Math.max(z,30)+'" fill="#E9C98F" stroke="#15140F" stroke-width="2"/><text x="33" y="36" text-anchor="middle" '+DF+' font-size="16">STEP</text>';
@@ -621,63 +622,68 @@ function card(j,i,nx){var d=S.done[j.id],st=S.steps[j.id]||[],k=st.filter(Boolea
  return '<button class="job'+(d?' done':i==nx?' next':'')+'" data-go="#/job/'+j.id+'"><span class="num">'+(d?'<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="square" style="margin-top:-8px"><path d="M4 13l5 5L20 6"/></svg>':(i+1))+'</span><span class="tx">'+(d?'<span class="tag">DONE</span>':i==nx?'<span class="tag">NEXT'+(k&&j.steps?' · '+Math.min(k,V(j.steps,OUT()).length)+' of '+V(j.steps,OUT()).length:'')+'</span>':'')+'<span class="t">'+j.t+'</span><span class="s">'+j.s+'</span></span><span class="go">›</span></button>'}
 
 function guideLink(href,label,style){return '<a class="guide-link'+(style?' '+style:'')+'" href="./'+href+'">'+label+'<span aria-hidden="true">›</span></a>'}
-var SECS=[['in','Inside the sauna'],['out','Outside'],['last','Last']];
-function home(){var nx=nextJob(),h='<nav class="guide-nav" aria-label="Field guide and PDFs">'+guideLink('guide.html','Open field guide','primary')+guideLink('print.pdf','Print set • Letter')+guideLink('field.pdf','Phone PDF')+'</nav><div class="card"><ul class="lines"><li>Use the field guide for the work sequence.</li><li>Tap a job to open it. Tap each step when it is done.</li></ul><div class="key" style="margin-top:12px">'+P('18')+'<span>Part number, as in the kit booklet</span>'+C('HS36')+'<span>Screw cup code</span>'+M('6 in')+'<span>A measurement</span></div></div>';
+var SECS=[['in','Sauna interior checklist'],['out','Sauna exterior checklist'],['last','Sauna final checks'],['porch','Porch and step checklist']];
+function home(){var nx=nextJob(),h='<h2 class="sec">Sauna plan</h2><nav class="guide-nav" aria-label="Sauna plan">'+
+ guideLink('guide.html#p1','Open sauna plan','primary')+guideLink('guide.html#p19','Vent layout')+guideLink('guide.html#p20','Thermometer')+guideLink('guide.html#p17','Roof opening and clearances','priority')+guideLink('guide.html#p16','Flue centre','priority')+
+ guideLink('field.pdf','Phone PDF')+guideLink('print.pdf','Letter PDF')+'</nav>'+
+ '<h2 class="sec">Porch and step plan</h2><nav class="guide-nav" aria-label="Porch and step plan">'+
+ guideLink('step.html#p15','Open porch and step plan','primary')+guideLink('step.html#p2','Step height')+guideLink('step.html#p3','Cut list')+guideLink('step-field.pdf','Phone PDF')+guideLink('step-print.pdf','Letter PDF')+'</nav>'+
+ '<div class="card"><div class="key">'+P('18')+'<span>Kit part number</span>'+C('HS36')+'<span>Screw cup code</span>'+M('6 in')+'<span>Inches</span></div></div>';
  SECS.forEach(function(s){h+='<div class="sec">'+s[1]+'</div>';JOBS.forEach(function(j,i){if(j.when==s[0])h+=card(j,i,nx)})});
  return h+'<div class="sec">Tools for all the jobs</div><div class="card"><ul class="lines"><li>Drill, screw bits, 5/32 in drill bit, 1/4 in hex driver bit</li><li>Level, tape measure, pencil, marker, square</li><li>Hammer, stapler, one nail to set gaps</li><li>Plywood sheet, to kneel on</li><li>Circular saw, hand saw, caulking gun</li><li>Shovel, rake, tamper, broom, string and two stakes</li><li>Step ladder.</li><li>Shop vac and extension cord</li><li>Work gloves and eye protection</li><li>Safe access platform and jigsaw for roof work</li><li>End-cut preservative and a brush</li></ul></div>'}
 
 function job(id){var i=-1;JOBS.forEach(function(j,n){if(j.id==id)i=n});if(i<0)return home();var j=JOBS[i],o=OUT(),steps=V(j.steps,o)||[],st=S.steps[id]||(S.steps[id]=[]),h='';
  h+='<button class="back" data-go="#/"><b>‹</b> All jobs</button><div class="head"><div class="n">'+(i+1)+'</div><h1>'+j.t+'</h1></div><p class="sum">'+j.s+'</p>';
- if(j.guide)return h+guideLink('guide.html#p'+j.guide,'Open field guide','highlight')+(S.done[id]?'<button class="big undo" data-done="0">Done. Tap to undo</button>':'<button class="big ready" data-done="1">Job done</button>');
- (V(j.pics,o)||[]).forEach(function(p){h+=p.svg?'<div class="pic">'+SVGS[p.svg](o)+'<span class="cap">'+p.cap+'</span></div>':'<button class="pic" data-img="./img/'+p.src+'.jpg"><span class="zoom">TAP TO ENLARGE</span><img src="./img/'+p.src+'.jpg" alt="'+p.cap.replace(/"/g,'')+'" loading="lazy"><span class="cap">'+p.cap+'</span></button>'});
- if(j.info)h+='<div class="res2"><b class="k">NUMBERS FOR THIS JOB</b>'+j.info(o)+'</div>';
+ if(j.guide)return h+guideLink((j.page||'guide.html')+'#p'+j.guide,j.guideLabel||'Open plan','highlight')+(j.relatedGuide?guideLink('guide.html#p'+j.relatedGuide,j.relatedLabel):'')+(S.done[id]?'<button class="big undo" data-done="0">Undo completion</button>':'<button class="big ready" data-done="1">Mark complete</button>');
+ (V(j.pics,o)||[]).forEach(function(p){h+=p.svg?'<div class="pic">'+SVGS[p.svg](o)+'<span class="cap">'+p.cap+'</span></div>':'<button class="pic" data-img="./img/'+p.src+'.jpg"><span class="zoom">KIT DRAWING · ENLARGE</span><img src="./img/'+p.src+'.jpg" alt="'+p.cap.replace(/"/g,'')+'" loading="lazy"><span class="cap">'+p.cap+'</span></button>'});
+ if(j.info)h+='<div class="res2"><b class="k">MEASUREMENT RESULTS</b>'+j.info(o)+'</div>';
  var parts=V(j.parts,o),scr=V(j.screws,o),tools=V(j.tools,o),stop=V(j.stop,o);
  h+='<div class="sec">What you need</div><div class="card get">';
  if(parts){h+='<div class="sub">Parts</div>';parts.forEach(function(p){h+='<div class="rowp"><span>'+P(p.n)+'</span><span>'+p.d+'</span><span class="q">'+p.q+'</span></div>'})}
  if(scr){h+='<div class="sub">'+(scr.every(function(s){return SCREWS[s.id].kind=='nail'})?'Nails':'Screws')+'</div>'+ruler();scr.forEach(function(s){h+=screwRow(s.id,s.q,s.note)})}
  if(tools)h+='<div class="sub">Tools</div><ul class="lines">'+tools.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>';
- if(!parts&&!scr&&!tools)h+='<ul class="lines"><li>'+(V(j.none,o)||'No parts and no tools.')+'</li></ul>';
+ if(!parts&&!scr&&!tools)h+='<ul class="lines"><li>'+(V(j.none,o)||'No parts or tools required.')+'</li></ul>';
  h+='</div><div class="sec">Steps</div>';
  if(stop)h+='<div class="stop">'+stop.map(function(t,n){return '<p>'+(n==0?'<b>WATCH</b>':'')+t+'</p>'}).join('')+'</div>';
  steps.forEach(function(t,n){h+='<button class="step'+(st[n]?' on':'')+'" data-step="'+n+'"><span class="box">'+(st[n]?CHECK:(n+1))+'</span><span class="tx">'+t+'</span></button>'});
  if(j.form)h+=formHTML();
- h+='<div class="when"><b>DONE WHEN</b>'+V(j.done,o)+'</div>';
+ h+='<div class="when"><b>COMPLETION CHECK</b>'+V(j.done,o)+'</div>';
  var all=steps.every(function(_,n){return st[n]});
- h+=S.done[id]?'<button class="big undo" data-done="0">Done. Tap to undo</button>':'<button class="big'+(all?' ready':'')+'" data-done="1">Job done</button>';
- h+='<button class="lock'+(S.lock?' on':'')+'" data-lock="1"><i></i><span>Keep the screen on</span></button>';
+ h+=S.done[id]?'<button class="big undo" data-done="0">Undo completion</button>':'<button class="big'+(all?' ready':'')+'" data-done="1">Mark complete</button>';
+ h+='<button class="lock'+(S.lock?' on':'')+'" data-lock="1"><i></i><span>Keep screen awake</span></button>';
  return h}
 
-function screws(){var h='<div class="sec">Screws</div><p class="sum">Kit screws are in cups. Each cup has a code. Deck screws are in their boxes. Not sure which screw it is: lay it on a tape measure.</p><div class="card">'+ruler();
+function screws(){var h='<div class="sec">Screws</div><p class="sum">Identify kit screws by cup code and confirm lengths with a tape measure.</p><div class="card">'+ruler();
  ['NF','HS10','HS12','HS34','HS35','HS36','ROOF','D25','D3'].forEach(function(id){h+=screwRow(id,null,'For: '+USE[id].toLowerCase())});
- h+=ruler()+'</div><div class="card"><h3>Pilot holes</h3><ul class="lines"><li>Thick screws '+C('HS34')+' '+C('HS35')+' '+C('HS36')+': drill first with a '+M('5/32 in')+' bit (4 mm).</li><li>Drill through the piece you are fixing, not into the wall.</li><li>Thin screws: no pilot hole.</li></ul></div>'+
- '<div class="card"><h3>Easy to mix up</h3><ul class="lines"><li>'+C('HS35')+' '+M('2-3/8 in')+' and '+C('HS36')+' '+M('2-3/4 in')+'</li><li>'+C('HS34')+' '+M('2 in')+' and '+C('HS35')+' '+M('2-3/8 in')+'</li><li>'+C('HS10')+' '+M('1 in')+' and '+C('HS12')+' '+M('1-9/16 in')+'</li></ul></div>'+
- '<div class="card"><h3>Not needed for these jobs</h3><table><tr><th>Cup</th><th>Size</th><th>Belongs to</th></tr><tr><td>'+C('HS11')+'</td><td>1-3/8 in</td><td>The door</td></tr><tr><td>'+C('HS410')+'</td><td>4-3/4 in</td><td>The walls</td></tr></table></div>';
+ h+=ruler()+'</div><div class="card"><h3>Pilot holes</h3><ul class="lines"><li>Thick screws '+C('HS34')+' '+C('HS35')+' '+C('HS36')+': drill first with a '+M('5/32 in')+' bit.</li><li>Drill pilot holes through the piece being fastened only.</li><li>Thin screws: no pilot hole.</li></ul></div>'+
+ '<div class="card"><h3>Similar screw sizes</h3><ul class="lines"><li>'+C('HS35')+' '+M('2-3/8 in')+' and '+C('HS36')+' '+M('2-3/4 in')+'</li><li>'+C('HS34')+' '+M('2 in')+' and '+C('HS35')+' '+M('2-3/8 in')+'</li><li>'+C('HS10')+' '+M('1 in')+' and '+C('HS12')+' '+M('1-9/16 in')+'</li></ul></div>'+
+ '<div class="card"><h3>Other kit screws</h3><table><tr><th>Cup</th><th>Size</th><th>Belongs to</th></tr><tr><td>'+C('HS11')+'</td><td>1-3/8 in</td><td>The door</td></tr><tr><td>'+C('HS410')+'</td><td>4-3/4 in</td><td>The walls</td></tr></table></div>';
  return h}
 
-var LUMBER=[['6x6 x 8 ft','x3','The three skids, under the sauna.'],['2x6 x 8 ft','x4','Two beams and two rims. Uncut.'],['2x6 x 10 ft','x3','Seven joists and two blocks.'],['2x4 x 8 ft','x2','Step stock. See the field guide for cuts.'],['5/4 deck board x 8 ft','x6','The six deck boards. Uncut.'],['5/4 board tagged ground contact, 8 ft','x1','Two treads for the step.'],['Plywood sheet','x1','To kneel on at the landing slabs and the path slabs.'],['Patio slab, 15-3/4 in square','x12','Four under the beams. The rest in the path.'],['3/4 in stone, in bags','','For the landing slabs and path.'],['Landscape fabric','','Under the stone, on bare ground.'],['Joist tape','1 roll','On top of the joists and rims.']];
+var LUMBER=[['6x6 x 96 in','x3','The three skids, under the sauna.'],['2x6 x 96 in','x4','Two beams and two rims. Uncut.'],['2x6 x 120 in','x3','Seven joists and two blocks.'],['2x4 x 96 in','x2','Step stock. See the porch and step plan for cuts.'],['5/4 deck board x 96 in','x6','The six deck boards. Uncut.'],['5/4 board tagged ground contact, 96 in','x1','Two treads for the step.'],['Plywood sheet','x1','To kneel on at the landing slabs and the path slabs.'],['Patio slab, 15-3/4 in square','x12','Four under the beams. The rest in the path.'],['3/4 in stone, in bags','','For the landing slabs and path.'],['Landscape fabric','','Under the stone, on bare ground.'],['Joist tape','1 roll','On top of the joists and rims.']];
 function parts(){var h='<div class="sec">Wood, slabs and stone</div><div class="card"><table><tr><th>Piece</th><th class="r">Qty</th></tr>';
  LUMBER.forEach(function(p){h+='<tr><td>'+p[0]+'<br><span style="font-weight:500;color:#4A463C">'+p[2]+'</span></td><td class="r">'+p[1]+'</td></tr>'});
  h+='</table></div><div class="sec">Kit parts</div><div class="card"><table><tr><th>No.</th><th>Part</th><th class="r">Qty</th></tr>';
  PARTS.forEach(function(p){h+='<tr><td>'+P(p[0])+'</td><td>'+p[1]+(p[2]?'<br>'+(/\d in$/.test(p[2])||/in square$/.test(p[2])?M(p[2]):p[2]):'')+'</td><td class="r">'+p[3]+'</td></tr>'});
- h+='</table></div><div class="card"><h3>Leave in the box</h3><ul class="lines"><li>'+P('25.a')+' '+P('25.b')+' Kit stove guard. See <a class="guide-inline" href="./guide.html#p9">the stove section of the field guide</a>.</li><li>'+P('28')+' '+P('29')+' Kit shingles and ridge strips. See <a class="guide-inline" href="./guide.html#p11">the roof section of the field guide</a>.</li></ul></div><div class="sec">Parts lists from the kit booklet</div>';
+ h+='</table></div><div class="card"><h3>Unused kit parts</h3><ul class="lines"><li>'+P('25.a')+' '+P('25.b')+' Kit stove guard. See <a class="guide-inline" href="./guide.html#p9">the stove section of the field guide</a>.</li><li>'+P('28')+' '+P('29')+' Kit shingles and ridge strips. See <a class="guide-inline" href="./guide.html#p11">the roof section of the field guide</a>.</li></ul></div><div class="sec">Manufacturer parts lists</div><p class="sum">Original kit drawings may show metric units. Use the inch dimensions in the field guide and checklist.</p>';
  [['parts1','Parts list 1'],['parts1-row1-left','List 1, top left'],['parts1-row1-right','List 1, top right'],['parts1-row2-left','List 1, bottom left'],['parts1-row2-right','List 1, bottom right'],['parts2','Parts list 2'],['parts2-row1-left','List 2, top left'],['parts2-row1-right','List 2, top right'],['parts2-row2-left','List 2, middle left'],['parts2-row2-right','List 2, middle right'],['parts2-row3-left','List 2, bottom left'],['parts2-row3-right','List 2, bottom right: screws']].forEach(function(p){
-  h+='<button class="pic" data-img="./img/'+p[0]+'.jpg"><span class="zoom">TAP TO ENLARGE</span><img src="./img/'+p[0]+'.jpg" alt="'+p[1]+'" loading="lazy"><span class="cap">'+p[1]+'</span></button>'});
+  h+='<button class="pic" data-img="./img/'+p[0]+'.jpg"><span class="zoom">ENLARGE</span><img src="./img/'+p[0]+'.jpg" alt="'+p[1]+'" loading="lazy"><span class="cap">'+p[1]+'</span></button>'});
  return h}
 
-function calc(){var g=parseFloat(S.girth),c=S.cov,ok=g>0,n=ok?Math.ceil(g/c):null,tape=ok?(n-1)*8:null;return {g:g,ok:ok,n:n,tape:tape,rolls:ok?Math.ceil(tape/25):null,spare:ok?Math.round((n*c-g)*10)/10:null}}
-function rolls(r){return r.rolls+' roll'+(r.rolls>1?'s':'')}
-function buy(){var r=calc(),h='<div class="sec">Steel for the roof</div><p class="sum">Pause steel installation and the cutout until the matched chimney support is confirmed.</p>'+guideLink('guide.html#p11','Open roof guidance','highlight')+'<div class="card calc"><h3>1. Measure the roof</h3><label for="g">Tape over the top of the roof, from rail to rail. The rails are the two timbers along the low edges of the roof. Type in the inches.</label><input id="g" type="number" inputmode="decimal" placeholder="inches" value="'+(S.girth||'')+'">'+
- '<h3 style="margin-top:16px">2. Coverage width of the sheet</h3><label>Ask the store. Tap the one they have.</label><div class="seg">'+[36,35,32].map(function(v){return '<button data-cov="'+v+'" class="'+(S.cov==v?'on':'')+'">'+v+' in</button>'}).join('')+'</div><div class="res" id="res">'+resHTML(r)+'</div></div>';
+function calc(){var g=parseFloat(S.girth),c=S.cov,ok=g>0,n=ok?Math.ceil(g/c):null,tape=ok?(n-1)*96:null;return {g:g,ok:ok,n:n,tape:tape,rolls:ok?Math.ceil(tape/300):null,spare:ok?Math.round((n*c-g)*10)/10:null}}
+function rolls(r){return r.rolls+' roll'+(r.rolls===1?'':'s')}
+function buy(){var r=calc(),h='<div class="sec">Steel for the roof</div><p class="sum">Pause steel installation and the cutout until the matched chimney support is confirmed.</p>'+guideLink('guide.html#p17','Roof opening and clearances','highlight')+guideLink('guide.html#p16','Flue centre')+'<div class="card calc"><h3>1. Measure the roof</h3><label for="g">Measure over the roof from one eave rail to the other. Enter inches.</label><input id="g" type="number" inputmode="decimal" placeholder="inches" value="'+(S.girth||'')+'">'+
+ '<h3 style="margin-top:16px">2. Coverage width of the sheet</h3><label>Select the effective coverage width confirmed by the supplier.</label><div class="seg">'+[36,35,32].map(function(v){return '<button data-cov="'+v+'" class="'+(S.cov==v?'on':'')+'">'+v+' in</button>'}).join('')+'</div><div class="res" id="res">'+resHTML(r)+'</div></div>';
  h+='<div class="sec">Roofing inventory</div><div class="card">';
  BUY.forEach(function(b){
   h+='<button class="tick'+(S.buy[b[0]]?' on':'')+'" data-buy="'+b[0]+'"><span class="box">'+(S.buy[b[0]]?CHECK:'')+'</span><span class="tx">'+b[1]+'</span></button>'});
- h+='</div><div class="sec">Say this on the phone</div><div class="say">Do you have ribbed steel roofing sheets in stock today? How many? What is the coverage width?</div>';
+ h+='</div><div class="sec">Stock inquiry</div><div class="say">Confirm stock quantity and effective sheet coverage in inches.</div>';
  h+='<div class="sec">Stores</div><div class="card">';
  SHOPS.forEach(function(s){h+='<div class="shop"><div class="nm">'+s.n+'</div><div class="h">'+s.h+'</div><a class="call" href="tel:+1'+s.tel+'">CALL '+s.show+'</a></div>'});
  h+='</div>';
  return h}
-function resHTML(r){if(!r.ok)return '<div class="t">Planning estimate</div><p>Fill in the roof measurement. The sheet count shows here.</p>';
- return '<div class="t">Planning estimate</div><div class="n">'+r.n+' sheets</div><p>Covers '+r.g+' in with '+r.spare+' in to spare.</p><p>Lap tape: '+r.tape+' ft, so '+rolls(r)+'.</p>'}
+function resHTML(r){if(!r.ok)return '<div class="t">Planning estimate</div><p>Enter the roof measurement to calculate sheet count.</p>';
+ return '<div class="t">Planning estimate</div><div class="n">'+r.n+' sheets</div><p>Covers '+r.g+' in with '+r.spare+' in to spare.</p><p>Lap tape: '+r.tape+' in ('+rolls(r)+' at 300 in per roll).</p>'}
 
 /* ---------- router and events ---------- */
 var wl=null;
@@ -691,7 +697,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-go],
  if(t.hasAttribute('data-go')){var g=t.getAttribute('data-go');if(location.hash==g||(g=='#/'&&!location.hash))render(false);else location.hash=g}
  else if(t.hasAttribute('data-step')){var n=+t.getAttribute('data-step'),st=S.steps[id]||(S.steps[id]=[]);st[n]=!st[n];save();buzz();render(true)}
  else if(t.hasAttribute('data-done')){var on=t.getAttribute('data-done')=='1';S.done[id]=on;if(on){var j=JOBS.filter(function(x){return x.id==id})[0];if(j.steps)S.steps[id]=V(j.steps,OUT()).map(function(){return true})}save();buzz();if(on){var nx=nextJob();location.hash=nx>=0?'#/job/'+JOBS[nx].id:'#/'}else render(true)}
- else if(t.hasAttribute('data-img')){document.getElementById('ovimg').src=t.getAttribute('data-img');document.getElementById('ovsc').className='sc';document.getElementById('ovz').textContent='Bigger';document.getElementById('ov').className='ov show'}
+ else if(t.hasAttribute('data-img')){document.getElementById('ovimg').src=t.getAttribute('data-img');document.getElementById('ovsc').className='sc';document.getElementById('ovz').textContent='Zoom in';document.getElementById('ov').className='ov show'}
  else if(t.hasAttribute('data-lock')){S.lock=!S.lock;save();render(true)}
  else if(t.hasAttribute('data-cov')){S.cov=+t.getAttribute('data-cov');save();render(true)}
  else if(t.hasAttribute('data-buy')){var b=t.getAttribute('data-buy');S.buy[b]=!S.buy[b];save();buzz();render(true)}});
@@ -701,7 +707,7 @@ function mset(t){var k=t.getAttribute('data-m')||t.getAttribute('data-mf');S.m=S
 document.addEventListener('input',function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-m'))mset(t);else if(t.id=='slabs'){S.slabs=t.value;save();var r=document.getElementById('mres');if(r)r.innerHTML=mresHTML(OUT())}});
 document.addEventListener('change',function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-mf'))mset(t)});
 document.getElementById('ovx').onclick=function(){document.getElementById('ov').className='ov'};
-function zoomT(){var sc=document.getElementById('ovsc'),z=sc.className.indexOf('z')<0;sc.className=z?'sc z':'sc';document.getElementById('ovz').textContent=z?'Smaller':'Bigger';if(z){sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2}}
+function zoomT(){var sc=document.getElementById('ovsc'),z=sc.className.indexOf('z')<0;sc.className=z?'sc z':'sc';document.getElementById('ovz').textContent=z?'Zoom out':'Zoom in';if(z){sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2}}
 document.getElementById('ovz').onclick=zoomT;document.getElementById('ovimg').onclick=zoomT;
 render(false);
 if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'||location.hostname=='127.0.0.1'))navigator.serviceWorker.register('./sw.js').catch(function(){});
