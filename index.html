@@ -223,11 +223,11 @@ var SCREWS={
  HS34:{cup:'HS34',what:'Screw',inch:'2 in',len:2,d:.177,look:'Thick shank.',have:'16 per kit'},
  HS35:{cup:'HS35',what:'Screw',inch:'2-3/8 in',len:2+3/8,d:.177,look:'Thick shank.',have:'230 per kit'},
  HS36:{cup:'HS36',what:'Screw',inch:'2-3/4 in',len:2+3/4,d:.177,look:'Thick shank. 3/8 in longer than HS35.',have:'42 per kit'},
- ROOF:{cup:'ROOF',what:'Roofing screw',inch:'1 in',len:1,d:.189,kind:'hex',look:'Hex head with a rubber washer.',have:'bag of 250'},
+ ROOF:{cup:'ROOF',what:'Stock only',inch:'1 in',len:1,d:.189,kind:'hex',look:'Set these screws aside. Check the required length for the rib and wood support.',have:'250 listed'},
  D25:{cup:'DECK',what:'Deck screw',inch:'2-1/2 in',len:2.5,d:.165,look:'Coated. Use for deck boards.',have:'box'},
  D3:{cup:'DECK',what:'Deck screw',inch:'3 in',len:3,d:.181,look:'Coated. Use for framing.',have:'box'}
 };
-var USE={NF:'Roof felt',HS10:'Kit inventory',HS12:'Kit inventory',HS34:'Benches',HS35:'Trim',HS36:'Bench supports (16 screws), benches (18 screws)',ROOF:'Roofing inventory',D25:'Deck boards (84 screws)',D3:'Beams (8 screws), joists and rims (98 screws)'};
+var USE={NF:'Roof felt',HS10:'Kit inventory',HS12:'Kit inventory',HS34:'Benches',HS35:'Trim',HS36:'Bench supports (16 screws), benches (18 screws)',ROOF:'stock check only',D25:'Deck boards (84 screws)',D3:'Beams (8 screws), joists and rims (98 screws)'};
 
 var JOBS=[
 {id:'vac',t:'Vacuum the floor',when:'in',s:'Clean the floor and entry ledge before installing the benches.',
@@ -272,17 +272,17 @@ var JOBS=[
 {id:'grid',t:'Floor grids and heater area',when:'in',s:'Keep the wood stove off the electric-heater panels. See the field guide for the stove area.',guide:9},
 
 {id:'felt',t:'Roof felt',when:'out',s:'Fasten the felt at seams and edges.',
- pics:[{svg:'felt',cap:'The roof from above. Dots are nails, one every 6 in. Rails: the two timbers along the low edges of the roof.'},{src:'felt-manual',cap:'Three felt strips across the roof.'}],
+ pics:[{svg:'felt',cap:'Top view. Space nails 6 in apart. Keep all fasteners clear of the two bands.'},{src:'felt-manual',cap:'Three felt strips across the roof.'}],
  parts:[{n:'27',d:'Felt strip, on the roof',q:'x3'}],
  screws:[{id:'NF',q:'about 150'}],
  tools:['Hammer','Step ladder','Tape measure'],
- stop:['Keep off the roof when it is frosty or snow-covered.','Handle cold felt flat to avoid cracking.','Two steel bands run under the felt: '+M('14-1/2 in')+' from the front end of the roof boards and '+M('2-3/4 in')+' from the back end. No nails there.'],
+ stop:['Keep off the roof when it is frosty or snow-covered.','Handle cold felt flat to avoid cracking.','Locate the steel bands under the felt. Check approximately '+M('14-1/2 in')+' from the front end of the roof boards and '+M('2-3/4 in')+' from the back end. Mark the full width of both bands.'],
  steps:['Fold the tarp back.',
-  'Verify each felt strip overlaps the next by '+M('4 in')+' or more and reaches both rails. Stop if either check fails.',
-  'If roofing sealant is available, apply a bead inside each overlap and press down the felt.<small>Reserve kit silicone '+P('G')+' for the wall ends.</small>',
-  'Nail both overlaps, from one rail over the top to the other rail.<small>One nail every '+M('6 in')+', through both layers.</small>',
-  'Nail the front edge and the back edge the same way.<small>Keep the nails '+M('1 in')+' in from the edge.</small>',
-  'Nail the ends of the felt strips along both rails, one nail every '+M('6 in')+'.<small>Skip the two steel bands.</small>',
+  'Run the felt from rail to rail. Overlap the strips by '+M('4 in')+' or more.',
+  'Use only lap sealant compatible with the felt. Press the laps flat.<small>Reserve kit silicone '+P('G')+' for the wall ends.</small>',
+  'Nail both seams from rail to rail.<small>Space nails every '+M('6 in')+', through both layers.</small>',
+  'Nail the front and back edges every 6 in.<small>Set each row '+M('1 in')+' in from the edge.</small>',
+  'Nail along both rails every '+M('6 in')+'.<small>Skip the two steel bands.</small>',
   'Secure the tarp over the roof until steel installation.'],
  done:'Felt edges and laps secure.'},
 
@@ -425,12 +425,12 @@ var JOBS=[
   'Test each slab for rocking. On bedrock, shift an unstable slab along the path, then even out the gaps.'],
  done:'Slabs stable from the step to the deck stairs.'},
 
-{id:'steel',t:'Steel roof',when:'last',s:'Pause steel installation and the roof cutout until the matched chimney support is confirmed.',guide:11},
+{id:'steel',t:'Steel roof',when:'last',s:'Check the panel code. Identify the support rows. Confirm the curved roof detail before drilling.',guide:2,page:'roof.html',guideLabel:'Roof screws and quantities',relatedGuide:17,relatedLabel:'Chimney opening'},
 
 {id:'front',t:'Front grid',when:'last',s:'Fit the front grid on the entry ledge.',
  pics:[{src:'front-grid',cap:'Front grid 23.c on the ledge.'}],
  parts:[{n:'23.c',d:'Front grid. '+M('54-3/8 x 13-3/4 x 1-3/4 in'),q:'x1'}],
- steps:['Set front grid '+P('23.c')+' on the ledge, outside the door.','Check: open the door all the way. It swings clear of the front grid.<small>It rubs: stop and ask.</small>'],
+ steps:['Set front grid '+P('23.c')+' on the ledge, outside the door.','Open the door fully. Stop if the door touches the front grid.'],
  done:'The door swings clear of the front grid.'}
 ];
 
@@ -446,10 +446,10 @@ var SHOPS=[
  {n:'Chamberlain Timber Mart, Gravenhurst',h:'Call for hours and coverage width.',tel:'7056874007',show:'705 687 4007'},
  {n:'Ontario Metal Roofing Sales',h:'Call for hours and coverage width.',tel:'7053233322',show:'705 323 3322'}
 ];
-var BUY=[['steel','Ribbed steel roofing sheets'],['screws','Roofing screws with rubber washers'],['tape','Butyl lap tape'],['bit','Hex driver bit'],['gloves','Work gloves']];
+var BUY=[['steel','Approved steel panels'],['approvedScrews','Approved wood screws with sealing washers'],['tape','Lap tape if specified'],['bit','Hex bit for the specified screws'],['gun','Adjustable screw gun'],['gloves','Gloves and eye protection']];
 
 /* ---------- state ---------- */
-var KEY='sauna-1069',S={steps:{},done:{},buy:{},girth:'',cov:36,lock:true,m:{},slabs:12};
+var KEY='sauna-1069',S={steps:{},done:{},buy:{},panelRun:'',cov:36,lock:true,m:{},slabs:12};
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv)for(var k in sv)S[k]=sv[k]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function buzz(){if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
@@ -626,15 +626,21 @@ var SECS=[['in','Sauna interior checklist'],['out','Sauna exterior checklist'],[
 function home(){var nx=nextJob(),h='<h2 class="sec">Sauna plan</h2><nav class="guide-nav" aria-label="Sauna plan">'+
  guideLink('guide.html#p1','Open sauna plan','primary')+guideLink('guide.html#p19','Vent layout')+guideLink('guide.html#p20','Thermometer')+guideLink('guide.html#p17','Roof opening and clearances','priority')+guideLink('guide.html#p16','Flue centre','priority')+
  guideLink('field.pdf','Phone PDF')+guideLink('print.pdf','Letter PDF')+'</nav>'+
+ '<h2 class="sec">Roof and chimney</h2><nav class="guide-nav" aria-label="Roof and chimney">'+
+ guideLink('roof.html','Roof screws and quantities','primary')+
+ guideLink('roof-print.pdf#page=2','Screw locations')+guideLink('roof-print.pdf#page=3','Drive the screws')+
+ guideLink('roof-print.pdf','Roof plan · 5 sheets','priority')+'</nav>'+
  '<h2 class="sec">Porch and step plan</h2><nav class="guide-nav" aria-label="Porch and step plan">'+
  guideLink('step.html#p15','Open porch and step plan','primary')+guideLink('step.html#p2','Step height')+guideLink('step.html#p3','Cut list')+guideLink('step-field.pdf','Phone PDF')+guideLink('step-print.pdf','Letter PDF')+'</nav>'+
  '<div class="card"><div class="key">'+P('18')+'<span>Kit part number</span>'+C('HS36')+'<span>Screw cup code</span>'+M('6 in')+'<span>Inches</span></div></div>';
  SECS.forEach(function(s){h+='<div class="sec">'+s[1]+'</div>';JOBS.forEach(function(j,i){if(j.when==s[0])h+=card(j,i,nx)})});
- return h+'<div class="sec">Tools for all the jobs</div><div class="card"><ul class="lines"><li>Drill, screw bits, 5/32 in drill bit, 1/4 in hex driver bit</li><li>Level, tape measure, pencil, marker, square</li><li>Hammer, stapler, one nail to set gaps</li><li>Plywood sheet, to kneel on</li><li>Circular saw, hand saw, caulking gun</li><li>Shovel, rake, tamper, broom, string and two stakes</li><li>Step ladder.</li><li>Shop vac and extension cord</li><li>Work gloves and eye protection</li><li>Safe access platform and jigsaw for roof work</li><li>End-cut preservative and a brush</li></ul></div>'}
+ return h+'<div class="sec">Tools for all the jobs</div><div class="card"><ul class="lines"><li>Drill, screw bits, 5/32 in drill bit, 1/4 in hex driver bit</li><li>Level, tape measure, pencil, marker, square</li><li>Hammer, stapler, one nail to set gaps</li><li>Plywood sheet, to kneel on</li><li>Circular saw, hand saw, caulking gun</li><li>Shovel, rake, tamper, broom, string and two stakes</li><li>Step ladder.</li><li>Shop vac and extension cord</li><li>Work gloves and eye protection</li><li>Roof work platform, snips and adjustable screw gun</li><li>End-cut preservative and a brush</li></ul></div>'}
 
 function job(id){var i=-1;JOBS.forEach(function(j,n){if(j.id==id)i=n});if(i<0)return home();var j=JOBS[i],o=OUT(),steps=V(j.steps,o)||[],st=S.steps[id]||(S.steps[id]=[]),h='';
  h+='<button class="back" data-go="#/"><b>‹</b> All jobs</button><div class="head"><div class="n">'+(i+1)+'</div><h1>'+j.t+'</h1></div><p class="sum">'+j.s+'</p>';
- if(j.guide)return h+guideLink((j.page||'guide.html')+'#p'+j.guide,j.guideLabel||'Open plan','highlight')+(j.relatedGuide?guideLink('guide.html#p'+j.relatedGuide,j.relatedLabel):'')+(S.done[id]?'<button class="big undo" data-done="0">Undo completion</button>':'<button class="big ready" data-done="1">Mark complete</button>');
+ if(id=='felt')h+=guideLink('roof-print.pdf#page=1','Felt and drip flashing','highlight');
+ if(id=='steel')h+='<p class="sum">Allow <b>102 panel screws</b> for five 36 × 96 in UltraVic panels. Use this estimate for stock only. Count trim and boot screws separately.</p>'+guideLink('roof-print.pdf#page=2','Screw layout · sheet 2')+guideLink('roof-print.pdf#page=3','Screw installation · sheet 3');
+ if(j.guide)return h+guideLink(j.page==='roof.html'?'roof.html':(j.page||'guide.html')+'#p'+j.guide,j.guideLabel||'Open plan','highlight')+(j.relatedGuide?guideLink('guide.html#p'+j.relatedGuide,j.relatedLabel):'')+(S.done[id]?'<button class="big undo" data-done="0">Undo completion</button>':'<button class="big ready" data-done="1">Mark complete</button>');
  (V(j.pics,o)||[]).forEach(function(p){h+=p.svg?'<div class="pic">'+SVGS[p.svg](o)+'<span class="cap">'+p.cap+'</span></div>':'<button class="pic" data-img="./img/'+p.src+'.jpg"><span class="zoom">KIT DRAWING · ENLARGE</span><img src="./img/'+p.src+'.jpg" alt="'+p.cap.replace(/"/g,'')+'" loading="lazy"><span class="cap">'+p.cap+'</span></button>'});
  if(j.info)h+='<div class="res2"><b class="k">MEASUREMENT RESULTS</b>'+j.info(o)+'</div>';
  var parts=V(j.parts,o),scr=V(j.screws,o),tools=V(j.tools,o),stop=V(j.stop,o);
@@ -653,9 +659,9 @@ function job(id){var i=-1;JOBS.forEach(function(j,n){if(j.id==id)i=n});if(i<0)re
  h+='<button class="lock'+(S.lock?' on':'')+'" data-lock="1"><i></i><span>Keep screen awake</span></button>';
  return h}
 
-function screws(){var h='<div class="sec">Screws</div><p class="sum">Identify kit screws by cup code and confirm lengths with a tape measure.</p><div class="card">'+ruler();
+function screws(){var h='<div class="sec">Screws</div><p class="sum">Check each screw code. Measure the length.</p>'+guideLink('roof.html','Roof screws and quantities','highlight')+'<div class="card">'+ruler();
  ['NF','HS10','HS12','HS34','HS35','HS36','ROOF','D25','D3'].forEach(function(id){h+=screwRow(id,null,'For: '+USE[id].toLowerCase())});
- h+=ruler()+'</div><div class="card"><h3>Pilot holes</h3><ul class="lines"><li>Thick screws '+C('HS34')+' '+C('HS35')+' '+C('HS36')+': drill first with a '+M('5/32 in')+' bit.</li><li>Drill pilot holes through the piece being fastened only.</li><li>Thin screws: no pilot hole.</li></ul></div>'+
+ h+=ruler()+'</div><div class="card"><h3>Kit wood screws only</h3><ul class="lines"><li>Thick screws '+C('HS34')+' '+C('HS35')+' '+C('HS36')+': drill first with a '+M('5/32 in')+' bit.</li><li>Drill pilot holes through the piece being fastened only.</li><li>Thin screws: no pilot hole.</li></ul></div>'+
  '<div class="card"><h3>Similar screw sizes</h3><ul class="lines"><li>'+C('HS35')+' '+M('2-3/8 in')+' and '+C('HS36')+' '+M('2-3/4 in')+'</li><li>'+C('HS34')+' '+M('2 in')+' and '+C('HS35')+' '+M('2-3/8 in')+'</li><li>'+C('HS10')+' '+M('1 in')+' and '+C('HS12')+' '+M('1-9/16 in')+'</li></ul></div>'+
  '<div class="card"><h3>Other kit screws</h3><table><tr><th>Cup</th><th>Size</th><th>Belongs to</th></tr><tr><td>'+C('HS11')+'</td><td>1-3/8 in</td><td>The door</td></tr><tr><td>'+C('HS410')+'</td><td>4-3/4 in</td><td>The walls</td></tr></table></div>';
  return h}
@@ -670,20 +676,20 @@ function parts(){var h='<div class="sec">Wood, slabs and stone</div><div class="
   h+='<button class="pic" data-img="./img/'+p[0]+'.jpg"><span class="zoom">ENLARGE</span><img src="./img/'+p[0]+'.jpg" alt="'+p[1]+'" loading="lazy"><span class="cap">'+p[1]+'</span></button>'});
  return h}
 
-function calc(){var g=parseFloat(S.girth),c=S.cov,ok=g>0,n=ok?Math.ceil(g/c):null,tape=ok?(n-1)*96:null;return {g:g,ok:ok,n:n,tape:tape,rolls:ok?Math.ceil(tape/300):null,spare:ok?Math.round((n*c-g)*10)/10:null}}
+function calc(){var g=Number(S.panelRun),c=S.cov,ok=Number.isFinite(g)&&g>0,n=ok?Math.ceil(g/c):null,tape=ok?(n-1)*96:null;return {g:g,ok:ok,n:n,tape:tape,rolls:ok?Math.ceil(tape/300):null,spare:ok?Math.round((n*c-g)*10)/10:null}}
 function rolls(r){return r.rolls+' roll'+(r.rolls===1?'':'s')}
-function buy(){var r=calc(),h='<div class="sec">Steel for the roof</div><p class="sum">Pause steel installation and the cutout until the matched chimney support is confirmed.</p>'+guideLink('guide.html#p17','Roof opening and clearances','highlight')+guideLink('guide.html#p16','Flue centre')+'<div class="card calc"><h3>1. Measure the roof</h3><label for="g">Measure over the roof from one eave rail to the other. Enter inches.</label><input id="g" type="number" inputmode="decimal" placeholder="inches" value="'+(S.girth||'')+'">'+
- '<h3 style="margin-top:16px">2. Coverage width of the sheet</h3><label>Select the effective coverage width confirmed by the supplier.</label><div class="seg">'+[36,35,32].map(function(v){return '<button data-cov="'+v+'" class="'+(S.cov==v?'on':'')+'">'+v+' in</button>'}).join('')+'</div><div class="res" id="res">'+resHTML(r)+'</div></div>';
+function buy(){var r=calc(),h='<div class="sec">Steel roof</div><p class="sum">Do not drill. Confirm the curved panel layout and chimney support.</p>'+guideLink('roof.html','Roof screw calculator','highlight')+guideLink('guide.html#p17','Roof opening and clearances')+guideLink('guide.html#p16','Flue centre')+'<div class="card calc"><h3>1. Measure the roof</h3><label for="g">Measure across the ribs for one approved panel run. Enter the width in inches.</label><input id="g" type="number" inputmode="decimal" placeholder="inches" value="'+(S.panelRun||'')+'">'+
+ '<h3 style="margin-top:16px">2. Coverage width of the sheet</h3><label>Select the net coverage width. Use 36 in for UltraVic.</label><div class="seg">'+[36,35,32].map(function(v){return '<button data-cov="'+v+'" class="'+(S.cov==v?'on':'')+'">'+v+' in</button>'}).join('')+'</div><div class="res" id="res">'+resHTML(r)+'</div></div>';
  h+='<div class="sec">Roofing inventory</div><div class="card">';
  BUY.forEach(function(b){
   h+='<button class="tick'+(S.buy[b[0]]?' on':'')+'" data-buy="'+b[0]+'"><span class="box">'+(S.buy[b[0]]?CHECK:'')+'</span><span class="tx">'+b[1]+'</span></button>'});
- h+='</div><div class="sec">Stock inquiry</div><div class="say">Confirm stock quantity and effective sheet coverage in inches.</div>';
+ h+='</div><div class="sec">Stock inquiry</div><div class="say">Check the panel code and net cover width. Ask for the curved roof detail and screw schedule.</div>';
  h+='<div class="sec">Stores</div><div class="card">';
  SHOPS.forEach(function(s){h+='<div class="shop"><div class="nm">'+s.n+'</div><div class="h">'+s.h+'</div><a class="call" href="tel:+1'+s.tel+'">CALL '+s.show+'</a></div>'});
  h+='</div>';
  return h}
-function resHTML(r){if(!r.ok)return '<div class="t">Planning estimate</div><p>Enter the roof measurement to calculate sheet count.</p>';
- return '<div class="t">Planning estimate</div><div class="n">'+r.n+' sheets</div><p>Covers '+r.g+' in with '+r.spare+' in to spare.</p><p>Lap tape: '+r.tape+' in ('+rolls(r)+' at 300 in per roll).</p>'}
+function resHTML(r){if(!r.ok)return '<div class="t">Planning estimate</div><p>Enter the width to estimate full panels for one run.</p>';
+ return '<div class="t">Planning estimate</div><div class="n">'+r.n+' sheets per run</div><p>Width '+r.g+' in with '+r.spare+' in to spare.</p><p>If specified, allow lap tape for 96 in seams. Total '+r.tape+' in ('+rolls(r)+' at 300 in per roll).</p>'}
 
 /* ---------- router and events ---------- */
 var wl=null;
@@ -701,7 +707,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-go],
  else if(t.hasAttribute('data-lock')){S.lock=!S.lock;save();render(true)}
  else if(t.hasAttribute('data-cov')){S.cov=+t.getAttribute('data-cov');save();render(true)}
  else if(t.hasAttribute('data-buy')){var b=t.getAttribute('data-buy');S.buy[b]=!S.buy[b];save();buzz();render(true)}});
-document.addEventListener('input',function(e){if(e.target.id=='g'){S.girth=e.target.value;save();document.getElementById('res').innerHTML=resHTML(calc())}});
+document.addEventListener('input',function(e){if(e.target.id=='g'){S.panelRun=e.target.value;save();document.getElementById('res').innerHTML=resHTML(calc())}});
 document.addEventListener('change',function(e){if(e.target.id=='g')render(true)});
 function mset(t){var k=t.getAttribute('data-m')||t.getAttribute('data-mf');S.m=S.m||{};S.m[k]=S.m[k]||{i:'',f:0};if(t.hasAttribute('data-m'))S.m[k].i=t.value;else S.m[k].f=+t.value;save();var r=document.getElementById('mres');if(r)r.innerHTML=mresHTML(OUT())}
 document.addEventListener('input',function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-m'))mset(t);else if(t.id=='slabs'){S.slabs=t.value;save();var r=document.getElementById('mres');if(r)r.innerHTML=mresHTML(OUT())}});

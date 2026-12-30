@@ -1,11 +1,13 @@
 const cachePrefix = 'evanswood-sauna-helper:' + self.registration.scope + ':';
-const cacheName = cachePrefix + 'v6';
+const cacheName = cachePrefix + 'v7';
 const files = [
   './',
   './index.html',
   './guide.html',
   './field.pdf',
   './print.pdf',
+  './roof.html',
+  './roof-print.pdf',
   './step.html',
   './step-field.pdf',
   './step-print.pdf',
